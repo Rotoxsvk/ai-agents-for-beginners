@@ -9,7 +9,11 @@ konfiguráciu používateľských práv v aplikácii" (Business BankingTB).
 
 ## Čo aplikácia obsahuje
 
-- **Ako to funguje** – tri stavebné prvky oprávnení: profil práv, podpisová
+- **Konfigurátor** – hlavná časť: pridáte používateľov (meno, čo majú robiť,
+  ako podpisovať, limit), aplikácia priebežne validuje konfiguráciu (chýbajúci
+  administrátor, nesplniteľné spoločné podpisovanie, platby bez podpisujúceho…)
+  a vygeneruje presnú maticu na zadanie do systému: profily práv, podpisové
+  roly s členmi a podpisové pravidlá s limitmi, vrátane exportu do textu a tlače.
   rola a podpisové pravidlo, plus prehľad hlavných funkcionalít aplikácie
   (účty, platby, karty, žiadosti, administrácia).
 - **Profily práv** – tabuľka piatich profilov predpripravených bankou

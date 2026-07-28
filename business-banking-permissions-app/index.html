@@ -3,145 +3,198 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sprievodca oprávneniami v Business bankingu</title>
+<title>Konfigurátor oprávnení — Business banking</title>
+</head>
+<body>
+<!-- app-start -->
 <style>
   :root {
-    --bg: #f6f7fb;
+    --bg: #f5f6fa;
     --surface: #ffffff;
-    --surface-2: #eef0f7;
-    --text: #1c2230;
-    --text-soft: #5a6275;
-    --accent: #0f4fd7;
-    --accent-soft: #e3ebfd;
-    --ok: #1a8f4d;
-    --ok-soft: #e2f5ea;
-    --warn: #b26a00;
-    --warn-soft: #fdf1dc;
-    --no: #c0392b;
-    --no-soft: #fde8e5;
-    --border: #dde1ec;
+    --surface-2: #ecEEf6;
+    --text: #1b2130;
+    --text-soft: #59617a;
+    --accent: #1a53c7;
+    --accent-soft: #e4ebfb;
+    --ok: #17804a;
+    --ok-soft: #e1f3e9;
+    --warn: #a36104;
+    --warn-soft: #fbf0da;
+    --no: #bb3a28;
+    --no-soft: #fbe7e3;
+    --border: #dcdfec;
     --radius: 14px;
-    --shadow: 0 2px 12px rgba(20, 30, 60, .07);
+    --shadow: 0 2px 12px rgba(22, 32, 64, .07);
+    --mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #12151d;
-      --surface: #1b1f2a;
-      --surface-2: #232837;
-      --text: #e8eaf1;
-      --text-soft: #9aa1b5;
-      --accent: #6f9bff;
-      --accent-soft: #22314f;
-      --ok: #4cc27f;
-      --ok-soft: #1c3527;
-      --warn: #e0a24a;
-      --warn-soft: #3a2f1a;
-      --no: #e57365;
-      --no-soft: #3c221f;
-      --border: #313749;
-      --shadow: 0 2px 12px rgba(0, 0, 0, .35);
+      --bg: #11141c; --surface: #1a1f2b; --surface-2: #232939;
+      --text: #e8eaf2; --text-soft: #99a1b8; --accent: #7aa2ff; --accent-soft: #223252;
+      --ok: #4cc27f; --ok-soft: #1c3527; --warn: #e0a24a; --warn-soft: #3a2f1a;
+      --no: #e57365; --no-soft: #3c221f; --border: #303750;
+      --shadow: 0 2px 12px rgba(0,0,0,.35);
     }
+  }
+  :root[data-theme="dark"] {
+    --bg: #11141c; --surface: #1a1f2b; --surface-2: #232939;
+    --text: #e8eaf2; --text-soft: #99a1b8; --accent: #7aa2ff; --accent-soft: #223252;
+    --ok: #4cc27f; --ok-soft: #1c3527; --warn: #e0a24a; --warn-soft: #3a2f1a;
+    --no: #e57365; --no-soft: #3c221f; --border: #303750;
+    --shadow: 0 2px 12px rgba(0,0,0,.35);
+  }
+  :root[data-theme="light"] {
+    --bg: #f5f6fa; --surface: #ffffff; --surface-2: #eceef6;
+    --text: #1b2130; --text-soft: #59617a; --accent: #1a53c7; --accent-soft: #e4ebfb;
+    --ok: #17804a; --ok-soft: #e1f3e9; --warn: #a36104; --warn-soft: #fbf0da;
+    --no: #bb3a28; --no-soft: #fbe7e3; --border: #dcdfec;
+    --shadow: 0 2px 12px rgba(22,32,64,.07);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.55;
+    font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.55;
   }
-  header {
+  header.hero {
     background: linear-gradient(120deg, var(--accent) 0%, #0a2f80 100%);
-    color: #fff;
-    padding: 2.2rem 1.2rem 2.6rem;
-    text-align: center;
+    color: #fff; padding: 2rem 1.2rem 2.3rem; text-align: center;
   }
-  header h1 { font-size: 1.7rem; margin-bottom: .4rem; }
-  header p { max-width: 660px; margin: 0 auto; opacity: .92; font-size: .98rem; }
+  header.hero h1 { font-size: 1.65rem; margin-bottom: .4rem; text-wrap: balance; }
+  header.hero p { max-width: 680px; margin: 0 auto; opacity: .92; font-size: .96rem; }
   .badge {
     display: inline-block; background: rgba(255,255,255,.18);
-    border-radius: 999px; padding: .15rem .8rem; font-size: .78rem;
-    margin-bottom: .8rem; letter-spacing: .04em; text-transform: uppercase;
+    border-radius: 999px; padding: .15rem .8rem; font-size: .76rem;
+    margin-bottom: .8rem; letter-spacing: .05em; text-transform: uppercase;
   }
-  nav {
+  nav.tabs {
     display: flex; justify-content: center; flex-wrap: wrap; gap: .4rem;
-    padding: .7rem 1rem;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    position: sticky; top: 0; z-index: 10;
+    padding: .7rem 1rem; background: var(--surface);
+    border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10;
   }
-  nav button {
+  nav.tabs button {
     border: 1px solid transparent; background: transparent; color: var(--text-soft);
     font: inherit; font-size: .9rem; padding: .45rem .9rem; border-radius: 999px;
-    cursor: pointer; transition: all .15s;
+    cursor: pointer; transition: background .15s, color .15s;
   }
-  nav button:hover { background: var(--surface-2); color: var(--text); }
-  nav button.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-  main { max-width: 1040px; margin: 0 auto; padding: 1.6rem 1.2rem 3rem; }
+  nav.tabs button:hover { background: var(--surface-2); color: var(--text); }
+  nav.tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  nav.tabs button.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  main { max-width: 1060px; margin: 0 auto; padding: 1.6rem 1.2rem 3rem; }
   section.tab { display: none; animation: fade .25s ease; }
   section.tab.visible { display: block; }
   @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-  h2 { font-size: 1.35rem; margin-bottom: .3rem; }
-  h3.sub { font-size: 1.05rem; margin: 1.6rem 0 .6rem; }
-  .lead { color: var(--text-soft); margin-bottom: 1.4rem; max-width: 760px; }
+  @media (prefers-reduced-motion: reduce) { section.tab { animation: none; } }
+  h2 { font-size: 1.32rem; margin-bottom: .3rem; text-wrap: balance; }
+  h3.sub { font-size: 1.03rem; margin: 1.5rem 0 .6rem; }
+  .lead { color: var(--text-soft); margin-bottom: 1.3rem; max-width: 760px; }
   .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
   .card {
     background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 1.2rem; box-shadow: var(--shadow);
+    border-radius: var(--radius); padding: 1.15rem; box-shadow: var(--shadow);
     display: flex; flex-direction: column; gap: .55rem;
   }
-  .card .icon { font-size: 1.7rem; }
-  .card h3 { font-size: 1.05rem; }
-  .card p { font-size: .88rem; color: var(--text-soft); }
-  .card ul { padding-left: 1.1rem; font-size: .86rem; color: var(--text); }
+  .card .icon { font-size: 1.6rem; }
+  .card h3 { font-size: 1.02rem; }
+  .card p { font-size: .87rem; color: var(--text-soft); }
+  .card ul { padding-left: 1.1rem; font-size: .85rem; }
   .card ul li { margin: .18rem 0; }
-  .card .fit { font-size: .8rem; color: var(--text-soft); border-top: 1px dashed var(--border); padding-top: .55rem; margin-top: auto; }
+  .card .fit { font-size: .79rem; color: var(--text-soft); border-top: 1px dashed var(--border); padding-top: .55rem; margin-top: auto; }
   .stepnum {
     display: inline-flex; align-items: center; justify-content: center;
     width: 1.6rem; height: 1.6rem; border-radius: 50%;
     background: var(--accent); color: #fff; font-weight: 700; font-size: .85rem;
   }
   .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
-  table { border-collapse: collapse; width: 100%; min-width: 680px; font-size: .85rem; }
-  th, td { padding: .65rem .8rem; text-align: center; border-bottom: 1px solid var(--border); vertical-align: top; }
-  th { background: var(--surface-2); font-size: .8rem; }
-  td:first-child, th:first-child { text-align: left; }
-  td:first-child { font-weight: 600; }
+  table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: .85rem; }
+  th, td { padding: .6rem .8rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--surface-2); font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--text-soft); }
   tr:last-child td { border-bottom: none; }
-  .cell { display: inline-block; font-size: .74rem; font-weight: 600; padding: .18rem .6rem; border-radius: 999px; margin-bottom: .25rem; }
+  td.num, .num { font-variant-numeric: tabular-nums; font-family: var(--mono); font-size: .82rem; }
+  .cell { display: inline-block; font-size: .73rem; font-weight: 600; padding: .16rem .6rem; border-radius: 999px; margin-bottom: .2rem; }
   .cell.aktivne { background: var(--ok-soft); color: var(--ok); }
   .cell.pasivne { background: var(--warn-soft); color: var(--warn); }
   .cell.ziadne  { background: var(--surface-2); color: var(--text-soft); }
   td small { display: block; color: var(--text-soft); font-size: .76rem; line-height: 1.35; }
   .hint {
-    background: var(--accent-soft); color: var(--text); border-left: 4px solid var(--accent);
-    border-radius: 0 10px 10px 0; padding: .8rem 1rem; font-size: .88rem; margin: 1.1rem 0;
+    background: var(--accent-soft); border-left: 4px solid var(--accent);
+    border-radius: 0 10px 10px 0; padding: .8rem 1rem; font-size: .87rem; margin: 1.1rem 0;
   }
-  /* wizard */
-  .wizard { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.4rem; max-width: 720px; margin: 0 auto; }
-  .q { margin-bottom: 1.1rem; }
-  .q.hidden { display: none; }
-  .q p { font-weight: 600; margin-bottom: .5rem; }
-  .opts { display: flex; gap: .5rem; flex-wrap: wrap; }
-  .opts button {
-    font: inherit; font-size: .86rem; padding: .45rem 1rem; border-radius: 999px;
-    border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer;
+  /* ---------- konfigurátor ---------- */
+  .toolbar { display: flex; flex-wrap: wrap; gap: .5rem; margin: .2rem 0 1rem; }
+  button.btn {
+    font: inherit; font-size: .88rem; font-weight: 600; padding: .5rem 1.05rem;
+    border-radius: 999px; border: 1px solid var(--border); cursor: pointer;
+    background: var(--surface); color: var(--text); transition: background .15s;
   }
-  .opts button.sel { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .result { margin-top: 1.2rem; border-top: 1px solid var(--border); padding-top: 1.2rem; display: none; }
-  .result.show { display: block; }
-  .result .label { font-size: .8rem; color: var(--text-soft); text-transform: uppercase; letter-spacing: .05em; }
-  .result .profil { font-size: 1.12rem; font-weight: 700; color: var(--accent); margin: .25rem 0 .8rem; }
-  .result p.note { font-size: .88rem; color: var(--text-soft); }
-  /* simulator */
-  .sim { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.4rem; }
+  button.btn:hover { background: var(--surface-2); }
+  button.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.btn.primary:hover { filter: brightness(1.08); }
+  button.btn.ghost { border-style: dashed; color: var(--text-soft); }
+  .userlist { display: flex; flex-direction: column; gap: .8rem; margin-bottom: 1.2rem; }
+  .ucard {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 1rem 1.1rem;
+    display: grid; gap: .7rem 1rem;
+    grid-template-columns: minmax(160px, 1.2fr) minmax(180px, 1.4fr) minmax(180px, 1.4fr) minmax(120px, .8fr) auto;
+    align-items: end;
+  }
+  @media (max-width: 860px) { .ucard { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .ucard { grid-template-columns: 1fr; } }
+  .field label { display: block; font-size: .74rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--text-soft); margin-bottom: .25rem; }
+  .field input, .field select {
+    font: inherit; font-size: .88rem; width: 100%;
+    padding: .45rem .6rem; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--text);
+  }
+  .field input:focus-visible, .field select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .ucard .del {
+    background: none; border: none; color: var(--text-soft); font-size: 1.05rem;
+    cursor: pointer; padding: .45rem .5rem; border-radius: 8px; align-self: end;
+  }
+  .ucard .del:hover { background: var(--no-soft); color: var(--no); }
+  .firmrow {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 1rem 1.1rem; margin-bottom: 1.4rem;
+    display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; align-items: center; font-size: .9rem;
+  }
+  .firmrow label.chk { display: flex; align-items: center; gap: .5rem; font-weight: 600; cursor: pointer; }
+  .firmrow input[type=checkbox] { width: 1.05rem; height: 1.05rem; accent-color: var(--accent); }
+  .firmrow input[type=number] {
+    font: inherit; width: 130px; padding: .4rem .6rem; border-radius: 9px;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  .warnbox { display: flex; flex-direction: column; gap: .5rem; margin-bottom: 1.2rem; }
+  .warnitem {
+    border-left: 4px solid var(--warn); background: var(--warn-soft);
+    border-radius: 0 10px 10px 0; padding: .6rem .9rem; font-size: .86rem;
+  }
+  .warnitem.err { border-left-color: var(--no); background: var(--no-soft); }
+  .okitem {
+    border-left: 4px solid var(--ok); background: var(--ok-soft);
+    border-radius: 0 10px 10px 0; padding: .6rem .9rem; font-size: .86rem;
+  }
+  .outhead { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: 1.6rem 0 .8rem; }
+  .outhead h3 { font-size: 1.1rem; }
+  .outhead .spacer { flex: 1; }
+  #vystup h4 { font-size: .95rem; margin: 1.2rem 0 .5rem; }
+  #vystup h4 .stepnum { margin-right: .45rem; }
+  .empty {
+    border: 2px dashed var(--border); border-radius: var(--radius);
+    padding: 2rem 1.2rem; text-align: center; color: var(--text-soft); font-size: .92rem;
+  }
+  ol.steps { padding-left: 1.3rem; font-size: .89rem; display: flex; flex-direction: column; gap: .35rem; margin-top: .4rem; }
+  /* ---------- simulátor ---------- */
+  .sim { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.3rem; }
   .sim label { display: block; font-weight: 600; font-size: .9rem; margin: .8rem 0 .3rem; }
   .sim input[type=range] { width: 100%; accent-color: var(--accent); }
   .sim select {
     font: inherit; padding: .45rem .6rem; border-radius: 8px; border: 1px solid var(--border);
     background: var(--surface-2); color: var(--text); width: 100%; max-width: 460px;
   }
-  .amount { font-size: 1.5rem; font-weight: 700; color: var(--accent); }
-  .flow { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.1rem; align-items: stretch; }
+  .amount { font-size: 1.45rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .flow { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.1rem; }
   .step {
     flex: 1 1 140px; background: var(--surface-2); border: 1px solid var(--border);
     border-radius: 10px; padding: .7rem .8rem; font-size: .82rem; text-align: center;
@@ -149,138 +202,98 @@
   .step.on { background: var(--ok-soft); border-color: var(--ok); }
   .step.block { background: var(--no-soft); border-color: var(--no); }
   .step strong { display: block; font-size: .88rem; margin-bottom: .2rem; }
-  /* example */
-  .person {
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-    box-shadow: var(--shadow); padding: 1.1rem; display: flex; flex-direction: column; gap: .45rem;
-  }
-  .person .who { font-weight: 700; font-size: 1rem; }
-  .person .chips { display: flex; flex-direction: column; gap: .35rem; }
-  .chip { font-size: .78rem; padding: .3rem .7rem; border-radius: 8px; }
+  /* ---------- príklad ---------- */
+  .person { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.05rem; display: flex; flex-direction: column; gap: .45rem; }
+  .person .who { font-weight: 700; }
+  .chip { font-size: .78rem; padding: .3rem .7rem; border-radius: 8px; display: block; }
   .chip.p { background: var(--accent-soft); color: var(--accent); }
   .chip.r { background: var(--ok-soft); color: var(--ok); }
-  .chip b { font-weight: 700; }
-  /* glossary */
-  details {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-    margin-bottom: .6rem; padding: .75rem 1rem; box-shadow: var(--shadow);
+  details { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; margin-bottom: .6rem; padding: .75rem 1rem; box-shadow: var(--shadow); }
+  details summary { cursor: pointer; font-weight: 600; font-size: .94rem; }
+  details p { margin-top: .5rem; font-size: .87rem; color: var(--text-soft); }
+  footer.about { text-align: center; font-size: .78rem; color: var(--text-soft); padding: 1.4rem 1rem 2rem; max-width: 780px; margin: 0 auto; }
+  footer.about a { color: var(--accent); }
+  @media print {
+    .no-print, nav.tabs, header.hero, footer.about, .toolbar, .userlist, .firmrow { display: none !important; }
+    section.tab { display: none !important; }
+    section.tab#tab-konfig { display: block !important; }
+    body { background: #fff; color: #000; }
+    .table-wrap, .card { box-shadow: none; }
   }
-  details summary { cursor: pointer; font-weight: 600; font-size: .95rem; }
-  details p, details ul { margin-top: .5rem; font-size: .88rem; color: var(--text-soft); }
-  details ul { padding-left: 1.2rem; }
-  footer {
-    text-align: center; font-size: .78rem; color: var(--text-soft);
-    padding: 1.4rem 1rem 2rem; max-width: 780px; margin: 0 auto;
-  }
-  footer a { color: var(--accent); }
 </style>
-</head>
-<body>
 
-<header>
-  <div class="badge">Edukačný sprievodca</div>
-  <h1>Oprávnenia v Business bankingu<sup>TB</sup></h1>
-  <p>Pomôcka pre firemných klientov: pochopte tri stavebné prvky používateľských práv —
-     <strong>profil práv</strong>, <strong>podpisovú rolu</strong> a <strong>podpisové pravidlo</strong> —
-     a jednoducho si nakonfigurujte prístupy pre celý tím.</p>
+<header class="hero">
+  <div class="badge">Edukačná pomôcka</div>
+  <h1>Konfigurátor oprávnení v Business bankingu<sup>TB</sup></h1>
+  <p>Zadajte, kto má čo vidieť, zadávať a ako podpisovať — konfigurátor sa dopýta na detaily,
+     upozorní na chyby a vygeneruje presnú maticu profilov práv, podpisových rolí a pravidiel
+     tak, ako ich zadáte do systému.</p>
 </header>
 
-<nav id="nav">
-  <button data-tab="zaklad" class="active">🧩 Ako to funguje</button>
+<nav class="tabs" id="nav">
+  <button data-tab="konfig" class="active">🛠️ Konfigurátor</button>
   <button data-tab="profily">🗂️ Profily práv</button>
   <button data-tab="podpisy">✍️ Podpisovanie</button>
-  <button data-tab="sprievodca">🧭 Sprievodca výberom</button>
   <button data-tab="priklad">🏢 Modelový príklad</button>
   <button data-tab="slovnik">📖 Slovník</button>
 </nav>
 
 <main>
 
-<!-- ====================== AKO TO FUNGUJE ====================== -->
-<section class="tab visible" id="tab-zaklad">
-  <h2>Tri stavebné prvky používateľských práv</h2>
-  <p class="lead">Nastavenie oprávnení v Business bankingu<sup>TB</sup> stojí na troch pojmoch.
-  Keď pochopíte, ako do seba zapadajú, konfigurácia je jednoduchá:</p>
-  <div class="grid">
-    <div class="card">
-      <span class="stepnum">1</span>
-      <h3>Profil práv</h3>
-      <p>Určuje, čo používateľ v aplikácii <strong>vidí a môže robiť</strong> — zmeniť, zadať,
-      importovať alebo zmazať — <strong>okrem podpisovania</strong>.</p>
-      <ul>
-        <li>vymedzuje účty (bežné aj kartové), ktoré používateľ vidí</li>
-        <li>určuje operácie s nimi (výpisy, zadanie platby či žiadosti)</li>
-        <li>pokrýva aj ostatné produkty a administráciu</li>
-      </ul>
-      <div class="fit">Jedna osoba môže mať iba <strong>jeden</strong> profil práv. Viacerí používatelia môžu mať rovnaký profil.</div>
-    </div>
-    <div class="card">
-      <span class="stepnum">2</span>
-      <h3>Podpisová rola</h3>
-      <p>Zoskupenie konkrétnych používateľov <strong>výlučne na účel podpisovania</strong>.</p>
-      <ul>
-        <li>napr. rola „Samostatne – všetko“ alebo „Dvaja spoločne – platby“</li>
-        <li>pravidlá sa viažu na rolu, nie na konkrétne meno</li>
-      </ul>
-      <div class="fit">Výhoda: podpisové pravidlo neovplyvní neprítomnosť konkrétnej osoby — podpíše iný člen roly.</div>
-    </div>
-    <div class="card">
-      <span class="stepnum">3</span>
-      <h3>Podpisové pravidlo</h3>
-      <p>Určuje, <strong>čo môže používateľ či rola podpísať</strong>:</p>
-      <ul>
-        <li><strong>aké operácie</strong> (napr. SEPA platba, žiadosť)</li>
-        <li><strong>z akého účtu</strong> (napr. mzdový účet)</li>
-        <li><strong>do akej sumy</strong> (transakčný / denný limit)</li>
-        <li><strong>koľko podpisov</strong> treba (samostatne, dvaja)</li>
-      </ul>
-      <div class="fit">Až splnením podpisového pravidla sa operácia odošle do banky.</div>
-    </div>
+<!-- ====================== KONFIGURATOR ====================== -->
+<section class="tab visible" id="tab-konfig">
+  <h2>1. Používatelia</h2>
+  <p class="lead">Pridajte všetkých, ktorí majú s aplikáciou pracovať, a pri každom vyberte,
+  čo má robiť a ako má podpisovať. Výstup sa prepočítava priebežne.</p>
+
+  <div class="toolbar no-print">
+    <button class="btn primary" id="addUser">＋ Pridať používateľa</button>
+    <button class="btn" id="loadExample">Načítať modelový príklad (5 osôb)</button>
+    <button class="btn ghost" id="clearAll">Vymazať všetko</button>
   </div>
 
-  <div class="hint">💡 Zapamätajte si: <strong>profil práv = čo vidím a zadávam</strong>,
-  <strong>podpisová rola + pravidlo = čo a ako podpisujem</strong>. Účtovník tak môže platby
-  pripravovať bez toho, aby ich mohol odoslať — a konateľ ich len podpíše.</div>
+  <div class="userlist" id="userlist"></div>
 
-  <h3 class="sub">Čo všetko Business banking<sup>TB</sup> umožňuje</h3>
-  <div class="grid">
-    <div class="card"><div class="icon">💶</div><h3>Účty a platby</h3><p>Prehľad zostatkov, výpisy pre účtovné systémy, platby manuálne aj importom, inteligentný formulár (SEPA, zahraničná, expresná), hromadné podpisovanie cez QR kód.</p></div>
-    <div class="card"><div class="icon">💳</div><h3>Karty</h3><p>Prehľad všetkých firemných debetných a kreditných kariet, online manažment — blokovanie, zmena limitov a kontinentov — bez poplatku.</p></div>
-    <div class="card"><div class="icon">📄</div><h3>Žiadosti</h3><p>Zadávanie a podpisovanie žiadostí bez návštevy pobočky: účty, platobné karty, záruky, faktoring, úverové čerpania.</p></div>
-    <div class="card"><div class="icon">⚙️</div><h3>Administrácia</h3><p>Prehľad oprávnení používateľov a ich online správa, práca pod viacerými firmami v rámci jedného prihlásenia, notifikácie.</p></div>
+  <h2>2. Pravidlá firmy</h2>
+  <div class="firmrow">
+    <label class="chk"><input type="checkbox" id="prahOn"> Platby nad určitú sumu musia podpísať dvaja</label>
+    <span id="prahWrap" style="display:none">prah: <input type="number" id="prahVal" min="0" step="500" value="10000"> €</span>
   </div>
+
+  <div class="outhead">
+    <h3>3. Výstup — matica na zadanie do systému</h3>
+    <span class="spacer"></span>
+    <button class="btn no-print" id="copyBtn">📋 Kopírovať ako text</button>
+    <button class="btn no-print" id="printBtn">🖨️ Tlačiť</button>
+  </div>
+  <div id="warnings" class="warnbox"></div>
+  <div id="vystup"></div>
 </section>
 
 <!-- ====================== PROFILY ====================== -->
 <section class="tab" id="tab-profily">
   <h2>Profily práv predpripravené bankou</h2>
-  <p class="lead">Nemusíte začínať od nuly — banka má predpripravených päť profilov práv.
-  Tabuľka ukazuje, čo ktorý profil dovoľuje v jednotlivých oblastiach aplikácie:</p>
+  <p class="lead">Profil práv určuje, čo používateľ vidí a môže robiť (zadať, zmeniť, importovať,
+  zmazať) — okrem podpisovania. Každý používateľ má práve jeden profil; viacerí môžu mať rovnaký.</p>
   <div class="table-wrap">
     <table>
       <thead>
-        <tr>
-          <th>Názov profilu</th>
-          <th>Bežné účty</th>
-          <th>Kartové účty</th>
-          <th>Ostatné bankové produkty</th>
-          <th>Administrácia v BB<sup>TB</sup></th>
-        </tr>
+        <tr><th>Názov profilu</th><th>Bežné účty</th><th>Kartové účty</th><th>Ostatné bankové produkty</th><th>Administrácia v BB<sup>TB</sup></th></tr>
       </thead>
       <tbody>
         <tr>
           <td>Všetko vrátane administrácie</td>
-          <td><span class="cell aktivne">Aktívne</span><small>kompletné oprávnenia vrátane zadávania platieb a žiadostí</small></td>
-          <td><span class="cell aktivne">Aktívne</span><small>kompletné oprávnenia vrátane zadávania žiadostí</small></td>
+          <td><span class="cell aktivne">Aktívne</span><small>vrátane zadávania platieb a žiadostí</small></td>
+          <td><span class="cell aktivne">Aktívne</span><small>vrátane zadávania žiadostí</small></td>
           <td><span class="cell aktivne">Aktívne</span><small>vrátane žiadostí ku korporátnym produktom</small></td>
-          <td><span class="cell aktivne">Aktívne</span><small>online administrácia oprávnení pre aplikáciu</small></td>
+          <td><span class="cell aktivne">Aktívne</span><small>online administrácia oprávnení</small></td>
         </tr>
         <tr>
           <td>Všetko okrem administrácie</td>
-          <td><span class="cell aktivne">Aktívne</span><small>kompletné oprávnenia vrátane zadávania platieb a žiadostí</small></td>
-          <td><span class="cell aktivne">Aktívne</span><small>kompletné oprávnenia vrátane zadávania žiadostí</small></td>
+          <td><span class="cell aktivne">Aktívne</span><small>vrátane zadávania platieb a žiadostí</small></td>
+          <td><span class="cell aktivne">Aktívne</span><small>vrátane zadávania žiadostí</small></td>
           <td><span class="cell aktivne">Aktívne</span><small>vrátane žiadostí ku korporátnym produktom</small></td>
-          <td><span class="cell pasivne">Pasívne</span><small>len prezeranie používateľov a ich oprávnení</small></td>
+          <td><span class="cell pasivne">Pasívne</span><small>len prezeranie používateľov a oprávnení</small></td>
         </tr>
         <tr>
           <td>Zadávanie platieb</td>
@@ -300,31 +313,27 @@
           <td>Korporátne žiadosti</td>
           <td><span class="cell ziadne">—</span></td>
           <td><span class="cell ziadne">—</span></td>
-          <td><span class="cell aktivne">Aktívne</span><small>vrátane žiadostí ku korporátnym produktom (záruky, faktoring, úver)</small></td>
+          <td><span class="cell aktivne">Aktívne</span><small>žiadosti ku korporátnym produktom (záruky, faktoring, úver)</small></td>
           <td><span class="cell ziadne">—</span></td>
         </tr>
       </tbody>
     </table>
   </div>
-  <div class="hint">💡 <strong>Aktívne</strong> = používateľ môže operácie vykonávať (zadať, zmeniť, importovať, zmazať).
-  <strong>Pasívne</strong> = iba prezeranie. Pamätajte: profil práv <strong>nerieši podpisovanie</strong> —
-  to určujú podpisové roly a pravidlá.</div>
-  <div class="hint">📌 Pravidlá profilov: každý používateľ má priradený <strong>práve jeden</strong> profil práv;
-  ten istý profil môže mať viac používateľov. Ak predpripravené profily nesedia, banka vie nastaviť aj individuálny profil.</div>
+  <div class="hint">💡 <strong>Aktívne</strong> = môže operácie vykonávať. <strong>Pasívne</strong> = iba prezeranie.
+  Podpisovanie riešia podpisové roly a pravidlá — pozrite záložku Podpisovanie.</div>
 </section>
 
 <!-- ====================== PODPISOVANIE ====================== -->
 <section class="tab" id="tab-podpisy">
   <h2>Podpisové roly a pravidlá</h2>
-  <p class="lead">Podpisová rola zoskupuje používateľov na účel podpisovania. Podpisové pravidlo
-  potom určuje, čo, z akého účtu, do akej sumy a koľkí musia podpísať.</p>
-
-  <h3 class="sub">Podpisové roly predpripravené bankou</h3>
+  <p class="lead">Podpisová rola zoskupuje používateľov na účel podpisovania — pravidlá sa viažu
+  na rolu, nie na meno, takže neprítomnosť jednej osoby nič nezablokuje. Podpisové pravidlo určuje,
+  aké operácie, z akého účtu, do akej sumy a koľkí podpisujú.</p>
   <div class="grid">
-    <div class="card"><div class="icon">✍️</div><h3>Samostatne – všetko</h3><p>Podpisuje samostatne všetky operácie (platby aj žiadosti).</p><div class="fit">Typicky: majiteľ, konateľ s plnou právomocou.</div></div>
-    <div class="card"><div class="icon">✍️</div><h3>Samostatne – platby</h3><p>Podpisuje samostatne, ale len platby.</p><div class="fit">Typicky: finančný manažér s dôverou na platby, nie na žiadosti.</div></div>
-    <div class="card"><div class="icon">👥</div><h3>Dvaja spoločne – všetko</h3><p>Podpisuje všetky operácie vždy s ďalšou osobou.</p><div class="fit">Typicky: štatutári, ktorí konajú spoločne.</div></div>
-    <div class="card"><div class="icon">👥</div><h3>Dvaja spoločne – platby</h3><p>Podpisuje len platby, vždy s ďalšou osobou.</p><div class="fit">Typicky: účtovníci — jeden pripraví, dvaja potvrdia.</div></div>
+    <div class="card"><div class="icon">✍️</div><h3>Samostatne – všetko</h3><p>Podpisuje samostatne všetky operácie.</p><div class="fit">Typicky majiteľ či konateľ s plnou právomocou.</div></div>
+    <div class="card"><div class="icon">✍️</div><h3>Samostatne – platby</h3><p>Podpisuje samostatne, ale len platby.</p><div class="fit">Typicky finančný manažér.</div></div>
+    <div class="card"><div class="icon">👥</div><h3>Dvaja spoločne – všetko</h3><p>Podpisuje všetky operácie vždy s ďalšou osobou.</p><div class="fit">Typicky štatutári konajúci spoločne.</div></div>
+    <div class="card"><div class="icon">👥</div><h3>Dvaja spoločne – platby</h3><p>Podpisuje len platby, vždy s ďalšou osobou.</p><div class="fit">Typicky účtovníci.</div></div>
   </div>
 
   <h3 class="sub">Vyskúšajte si, ako podpisové pravidlo funguje</h3>
@@ -335,7 +344,7 @@
     <select id="pravidlo">
       <option value="solo">Samostatne — na platbu stačí 1 podpis</option>
       <option value="dvojca" selected>Odstupňované — do 10 000 € samostatne, nad 10 000 € dvaja spoločne</option>
-      <option value="vzdydva">Dvaja spoločne — vždy 2 podpisy (princíp „štyroch očí“)</option>
+      <option value="vzdydva">Dvaja spoločne — vždy 2 podpisy</option>
     </select>
     <label for="limit">Limit v pravidle (max. suma, ktorú možno podpísať)</label>
     <select id="limit">
@@ -346,166 +355,71 @@
     <div class="flow" id="flow"></div>
     <p id="simText" style="margin-top:.9rem;font-size:.88rem;color:var(--text-soft)"></p>
   </div>
-  <div class="hint">💡 Odporúčanie: pri vyšších sumách nastavte <strong>viac podpisov</strong> a využite
-  <strong>limity</strong> (transakčné aj denné). Jedna osoba platbu pripraví, iná skontroluje a podpíše —
-  ochrana pred chybou aj podvodom. V aplikácii sa dajú platby a žiadosti podpisovať aj hromadne cez QR kód.</div>
-</section>
-
-<!-- ====================== SPRIEVODCA ====================== -->
-<section class="tab" id="tab-sprievodca">
-  <h2>Sprievodca: aké oprávnenia komu nastaviť?</h2>
-  <p class="lead">Odpovedzte na pár otázok o osobe, ktorej nastavujete prístup, a sprievodca odporučí
-  predpripravený profil práv aj podpisovú rolu.</p>
-  <div class="wizard">
-    <div class="q" data-q="ucty">
-      <p>1. Čo má osoba robiť s bežnými účtami a platbami?</p>
-      <div class="opts">
-        <button data-v="vsetko">Zadávať platby aj žiadosti</button>
-        <button data-v="platby">Len zadávať platby</button>
-        <button data-v="prezerat">Len prezerať účty a výpisy</button>
-        <button data-v="nic">Nepotrebuje účty</button>
-      </div>
-    </div>
-    <div class="q" data-q="admin">
-      <p>2. Má spravovať používateľov a ich oprávnenia?</p>
-      <div class="opts">
-        <button data-v="ano">Áno, spravovať</button>
-        <button data-v="prezerat">Len prezerať oprávnenia</button>
-        <button data-v="nie">Nie</button>
-      </div>
-    </div>
-    <div class="q" data-q="korp">
-      <p>3. Bude zadávať žiadosti ku korporátnym produktom (záruky, faktoring, úverové čerpania)?</p>
-      <div class="opts">
-        <button data-v="ano">Áno</button>
-        <button data-v="nie">Nie</button>
-      </div>
-    </div>
-    <div class="q" data-q="podpis">
-      <p>4. Má operácie podpisovať?</p>
-      <div class="opts">
-        <button data-v="nie">Nepodpisuje</button>
-        <button data-v="samostatne">Áno, samostatne</button>
-        <button data-v="spolocne">Áno, spoločne s ďalšou osobou</button>
-      </div>
-    </div>
-    <div class="q hidden" data-q="rozsah" id="q-rozsah">
-      <p>5. Čo má podpisovať?</p>
-      <div class="opts">
-        <button data-v="vsetko">Všetky operácie (platby aj žiadosti)</button>
-        <button data-v="platby">Len platby</button>
-      </div>
-    </div>
-    <div class="result" id="wresult">
-      <span class="label">Odporúčaný profil práv</span>
-      <div class="profil" id="wprofil"></div>
-      <span class="label">Odporúčaná podpisová rola</span>
-      <div class="profil" id="wrola"></div>
-      <p class="note" id="wpopis"></p>
-    </div>
-  </div>
 </section>
 
 <!-- ====================== PRIKLAD ====================== -->
 <section class="tab" id="tab-priklad">
   <h2>Modelový príklad: firma s 5 používateľmi</h2>
-  <p class="lead">Spoločnosť má majiteľa, dvoch štatutárov a dvoch účtovníkov. Majiteľ má vidieť
-  a zadávať všetko vrátane administrácie a podpisovať samostatne. Štatutári majú vidieť a zadávať
-  všetko okrem administrácie a podpisovať spoločne. Účtovníci majú vidieť iba účty, výpisy
-  a obraty, zadávať platby a podpisovať ich iba spoločne.</p>
-
+  <p class="lead">Majiteľ vidí a zadáva všetko vrátane administrácie a podpisuje samostatne.
+  Štatutári vidia a zadávajú všetko okrem administrácie a podpisujú spoločne. Účtovníci vidia
+  iba účty, výpisy a obraty, zadávajú platby a podpisujú ich iba spoločne.</p>
   <div class="grid">
-    <div class="person">
-      <div class="who">👑 Majiteľ</div>
-      <div class="chips">
-        <span class="chip p"><b>Profil práv:</b> Všetko vrátane administrácie</span>
-        <span class="chip r"><b>Podpisová rola:</b> Samostatne – všetko</span>
-      </div>
-      <p style="font-size:.82rem;color:var(--text-soft)">Vidí a zadáva všetko, spravuje používateľov a podpisuje sám.</p>
-    </div>
-    <div class="person">
-      <div class="who">🧑‍💼 Štatutár 1 a Štatutár 2</div>
-      <div class="chips">
-        <span class="chip p"><b>Profil práv:</b> Všetko okrem administrácie</span>
-        <span class="chip r"><b>Podpisová rola:</b> Dvaja spoločne – všetko</span>
-      </div>
-      <p style="font-size:.82rem;color:var(--text-soft)">Vidia a zadávajú všetko, administráciu len prezerajú, podpisujú vždy dvaja.</p>
-    </div>
-    <div class="person">
-      <div class="who">🧮 Účtovník 1 a Účtovník 2</div>
-      <div class="chips">
-        <span class="chip p"><b>Profil práv:</b> Zadávanie platieb</span>
-        <span class="chip r"><b>Podpisová rola:</b> Dvaja spoločne – platby</span>
-      </div>
-      <p style="font-size:.82rem;color:var(--text-soft)">Vidia účty, obraty a výpisy, zadávajú platby a podpisujú ich iba spoločne.</p>
-    </div>
+    <div class="person"><div class="who">👑 Majiteľ</div>
+      <span class="chip p"><b>Profil práv:</b> Všetko vrátane administrácie</span>
+      <span class="chip r"><b>Podpisová rola:</b> Samostatne – všetko</span></div>
+    <div class="person"><div class="who">🧑‍💼 Štatutár 1 a 2</div>
+      <span class="chip p"><b>Profil práv:</b> Všetko okrem administrácie</span>
+      <span class="chip r"><b>Podpisová rola:</b> Dvaja spoločne – všetko</span></div>
+    <div class="person"><div class="who">🧮 Účtovník 1 a 2</div>
+      <span class="chip p"><b>Profil práv:</b> Zadávanie platieb</span>
+      <span class="chip r"><b>Podpisová rola:</b> Dvaja spoločne – platby</span></div>
   </div>
-
   <h3 class="sub">Podpisové pravidlá v tomto príklade</h3>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Podpisové pravidlo</th><th>Kto podpisuje</th><th>Výsledok</th></tr></thead>
       <tbody>
-        <tr>
-          <td>Všetky operácie – samostatne</td>
-          <td>1× rola „Samostatne – všetko“</td>
-          <td><small>Majiteľ podpíše čokoľvek sám.</small></td>
-        </tr>
-        <tr>
-          <td>Všetky operácie – dvaja spoločne</td>
-          <td>2× rola „Dvaja spoločne – všetko“</td>
-          <td><small>Ľubovoľní dvaja štatutári podpíšu spoločne čokoľvek.</small></td>
-        </tr>
-        <tr>
-          <td>Len platby – dvaja spoločne 1</td>
-          <td>2× rola „Dvaja spoločne – platby“</td>
-          <td><small>Dvaja účtovníci podpíšu platbu spoločne.</small></td>
-        </tr>
-        <tr>
-          <td>Len platby – dvaja spoločne 2</td>
-          <td>1× rola „Dvaja spoločne – platby“ + 1× rola „Dvaja spoločne – všetko“</td>
-          <td><small>Platbu podpíše účtovník spolu so štatutárom.</small></td>
-        </tr>
+        <tr><td>Všetky operácie – samostatne</td><td>1× rola „Samostatne – všetko“</td><td><small>Majiteľ podpíše čokoľvek sám.</small></td></tr>
+        <tr><td>Všetky operácie – dvaja spoločne</td><td>2× rola „Dvaja spoločne – všetko“</td><td><small>Dvaja štatutári podpíšu spoločne čokoľvek.</small></td></tr>
+        <tr><td>Len platby – dvaja spoločne 1</td><td>2× rola „Dvaja spoločne – platby“</td><td><small>Dvaja účtovníci podpíšu platbu spoločne.</small></td></tr>
+        <tr><td>Len platby – dvaja spoločne 2</td><td>1× rola „Dvaja spoločne – platby“ + 1× rola „Dvaja spoločne – všetko“</td><td><small>Platbu podpíše účtovník so štatutárom.</small></td></tr>
       </tbody>
     </table>
   </div>
-  <div class="hint">💡 Všimnite si silu podpisových rolí: pravidlá sa odvolávajú na <strong>roly</strong>,
-  nie na mená. Keď je jeden účtovník na dovolenke, platbu podpíše druhý účtovník so štatutárom —
-  nič netreba prenastavovať.</div>
+  <div class="hint">💡 Tento príklad si viete jedným klikom načítať do konfigurátora
+  (tlačidlo „Načítať modelový príklad“) a upraviť podľa vlastnej firmy.</div>
 </section>
 
 <!-- ====================== SLOVNIK ====================== -->
 <section class="tab" id="tab-slovnik">
   <h2>Slovník pojmov</h2>
-  <p class="lead">Pojmy, s ktorými sa pri konfigurácii oprávnení stretnete.</p>
-  <details><summary>Profil práv</summary><p>Určuje práva používateľa na prácu s aplikáciou — čo môže vidieť, zmeniť, zadať, importovať alebo zmazať — okrem podpisovania. Vymedzuje, aké účty (bežné alebo kartové) používateľ vidí a aké operácie s nimi môže vykonávať, a tiež operácie pre ostatné bankové produkty a administráciu. Jedna osoba môže mať iba jeden profil práv; viacerí používatelia môžu mať rovnaký profil.</p></details>
-  <details><summary>Podpisová rola</summary><p>Zoskupenie konkrétnych používateľov výlučne na účel podpisovania. Výhodou je, že podpisové pravidlo nie je ovplyvnené neprítomnosťou konkrétnych osôb — podpíše iný člen roly.</p></details>
-  <details><summary>Podpisové pravidlo</summary><p>Určuje, čo môže konkrétny používateľ alebo podpisová rola podpísať: aké operácie (napr. SEPA platba), z akého účtu (napr. mzdový účet), do akej maximálnej sumy (transakčný/denný limit) a koľko podpisujúcich sa vyžaduje (samostatne, dvaja).</p></details>
-  <details><summary>Aktívne oprávnenie</summary><p>Používateľ môže operácie vykonávať — zadať, zmeniť, importovať, zmazať (napr. zadanie platby alebo žiadosti).</p></details>
-  <details><summary>Pasívne oprávnenie</summary><p>Používateľ môže údaje iba prezerať — napr. účty, obraty, výpisy, prijaté správy z banky alebo zoznam používateľov a ich oprávnení.</p></details>
-  <details><summary>Administrácia v BB<sup>TB</sup></summary><p>Online správa oprávnení pre aplikáciu: prehľad používateľov a ich práv a ich administrácia bez potreby návštevy pobočky banky.</p></details>
-  <details><summary>Limity</summary><p>Maximálna suma, ktorú možno v rámci podpisového pravidla podpísať — transakčný limit (na jednu operáciu) alebo denný limit.</p></details>
-  <details><summary>Žiadosti</summary><p>Operácie zadávané a podpisované priamo v aplikácii bez návštevy pobočky: zrušenie oprávnených osôb na účte, náhradná karta, zrušenie karty, zmena rámca kreditnej karty, PIN, bankové záruky, čerpanie faktoringu, tranžové účelové čerpanie úveru.</p></details>
-
+  <p class="lead">Tri stavebné prvky oprávnení a súvisiace pojmy.</p>
+  <details open><summary>Profil práv</summary><p>Určuje práva používateľa na prácu s aplikáciou — čo môže vidieť, zmeniť, zadať, importovať alebo zmazať — okrem podpisovania. Vymedzuje, aké účty (bežné alebo kartové) používateľ vidí, aké operácie s nimi môže vykonávať, a tiež operácie pre ostatné bankové produkty a administráciu. Jedna osoba môže mať iba jeden profil práv; viacerí používatelia môžu mať rovnaký profil.</p></details>
+  <details><summary>Podpisová rola</summary><p>Zoskupenie konkrétnych používateľov výlučne na účel podpisovania. Podpisové pravidlo sa viaže na rolu, preto ho neovplyvní neprítomnosť konkrétnych osôb.</p></details>
+  <details><summary>Podpisové pravidlo</summary><p>Určuje, čo môže konkrétny používateľ alebo rola podpísať: aké operácie (napr. SEPA platba), z akého účtu (napr. mzdový účet), do akej maximálnej sumy (transakčný/denný limit) a koľko podpisujúcich sa vyžaduje (samostatne, dvaja).</p></details>
+  <details><summary>Aktívne / pasívne oprávnenie</summary><p>Aktívne = používateľ môže operácie vykonávať (zadať, zmeniť, importovať, zmazať). Pasívne = iba prezeranie.</p></details>
+  <details><summary>Administrácia v BB<sup>TB</sup></summary><p>Online správa oprávnení: prehľad používateľov a ich práv a ich administrácia bez návštevy pobočky banky.</p></details>
+  <details><summary>Limity</summary><p>Maximálna suma, ktorú možno v rámci podpisového pravidla podpísať — transakčný limit (jedna operácia) alebo denný limit.</p></details>
+  <details><summary>Žiadosti</summary><p>Operácie zadávané a podpisované priamo v aplikácii: zrušenie oprávnených osôb na účte, náhradná karta, zrušenie karty, zmena rámca kreditnej karty, PIN, bankové záruky, čerpanie faktoringu, tranžové účelové čerpanie úveru.</p></details>
   <h2 style="margin-top:1.8rem">Dobré praxe</h2>
   <div style="height:.8rem"></div>
-  <details><summary>🔒 Princíp najmenších práv</summary><p>Každý používateľ má mať len práva, ktoré k práci potrebuje. Účtovníkovi stačí profil „Zadávanie platieb“, audítorovi „Obraty a výpisy“.</p></details>
-  <details><summary>👀 Princíp „štyroch očí“</summary><p>Pri vyšších sumách vyžadujte dva podpisy (roly „Dvaja spoločne“). Ochráni vás pred preklepom v čísle účtu aj pred podvodnými faktúrami.</p></details>
-  <details><summary>🔁 Pravidelná revízia</summary><p>Aspoň raz ročne skontrolujte zoznam používateľov a ich oprávnení — aplikácia ponúka ich prehľad aj online administráciu. Odchod zamestnanca alebo zmena pozície = okamžitá úprava prístupov.</p></details>
-  <details><summary>🧑‍💼 Premyslite administráciu</summary><p>Profil „Všetko vrátane administrácie“ dávajte uvážlivo — ideálne majiteľovi či konateľovi. Ostatní vystačia s profilom „Všetko okrem administrácie“, kde oprávnenia len prezerajú.</p></details>
+  <details><summary>🔒 Princíp najmenších práv</summary><p>Každý má mať len práva, ktoré k práci potrebuje. Účtovníkovi stačí „Zadávanie platieb“, audítorovi „Obraty a výpisy“.</p></details>
+  <details><summary>👀 Princíp „štyroch očí“</summary><p>Pri vyšších sumách vyžadujte dva podpisy — ochrana pred preklepom aj podvodnou faktúrou. V konfigurátore na to slúži prah pre dva podpisy.</p></details>
+  <details><summary>🔁 Pravidelná revízia</summary><p>Aspoň raz ročne skontrolujte používateľov a ich oprávnenia. Odchod zamestnanca alebo zmena pozície = okamžitá úprava prístupov.</p></details>
 </section>
 
 </main>
 
-<footer>
+<footer class="about">
   Nezávislá edukačná pomôcka vytvorená podľa oficiálneho dokumentu Tatra banky
   „Pomôcka pre jednoduchú konfiguráciu používateľských práv v aplikácii“ (Business Banking<sup>TB</sup>).
-  Nejde o oficiálnu aplikáciu banky — presné a záväzné podmienky nájdete v obchodných podmienkach
+  Nejde o oficiálnu aplikáciu banky — výstup konfigurátora je návrh, záväzné sú obchodné podmienky
   k službe <a href="https://www.tatrabanka.sk/sk/business/ucty-platby/business-banking/" rel="noopener">Business banking</a>.
 </footer>
 
 <script>
-// ---------- taby ----------
+'use strict';
+// ---------------- taby ----------------
 const nav = document.getElementById('nav');
 nav.addEventListener('click', e => {
   const btn = e.target.closest('button[data-tab]');
@@ -516,114 +430,289 @@ nav.addEventListener('click', e => {
   window.scrollTo({ top: 0 });
 });
 
-// ---------- simulátor podpisov ----------
+// ---------------- dáta ----------------
+const PROFILY = {
+  vsetko_admin: 'Všetko vrátane administrácie',
+  vsetko: 'Všetko okrem administrácie',
+  platby: 'Zadávanie platieb',
+  prezerat: 'Obraty a výpisy',
+  korp: 'Korporátne žiadosti'
+};
+const ROLY = {
+  samostatne_vsetko: 'Samostatne – všetko',
+  samostatne_platby: 'Samostatne – platby',
+  spolocne_vsetko: 'Dvaja spoločne – všetko',
+  spolocne_platby: 'Dvaja spoločne – platby'
+};
+let seq = 0;
+let users = [];
+
+const esc = s => String(s).replace(/[&<>"']/g, c =>
+  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmtE = n => n.toLocaleString('sk-SK') + ' €';
+const meno = u => u.name.trim() || ('Používateľ ' + (users.indexOf(u) + 1));
+
+function newUser(preset) {
+  return Object.assign({ id: ++seq, name: '', pristup: 'platby', podpis: 'nie', limit: '' }, preset || {});
+}
+
+// ---------------- render používateľov ----------------
+const userlist = document.getElementById('userlist');
+
+function renderUsers() {
+  if (!users.length) {
+    userlist.innerHTML = '<div class="empty">Zatiaľ žiadni používatelia. Pridajte prvého tlačidlom vyššie,<br>alebo si načítajte modelový príklad.</div>';
+    return;
+  }
+  userlist.innerHTML = users.map(u => `
+    <div class="ucard" data-id="${u.id}">
+      <div class="field"><label>Meno / funkcia</label>
+        <input type="text" data-f="name" value="${esc(u.name)}" placeholder="napr. Mária – účtovníčka"></div>
+      <div class="field"><label>Čo má v aplikácii robiť</label>
+        <select data-f="pristup">
+          <option value="vsetko_admin"${u.pristup==='vsetko_admin'?' selected':''}>Všetko + správa používateľov</option>
+          <option value="vsetko"${u.pristup==='vsetko'?' selected':''}>Všetko (bez správy používateľov)</option>
+          <option value="platby"${u.pristup==='platby'?' selected':''}>Zadávať platby (vidí účty a výpisy)</option>
+          <option value="prezerat"${u.pristup==='prezerat'?' selected':''}>Len prezerať účty a výpisy</option>
+          <option value="korp"${u.pristup==='korp'?' selected':''}>Len korporátne žiadosti (záruky, faktoring, úver)</option>
+        </select></div>
+      <div class="field"><label>Ako má podpisovať</label>
+        <select data-f="podpis">
+          <option value="nie"${u.podpis==='nie'?' selected':''}>Nepodpisuje</option>
+          <option value="samostatne_vsetko"${u.podpis==='samostatne_vsetko'?' selected':''}>Sám – všetko (platby aj žiadosti)</option>
+          <option value="samostatne_platby"${u.podpis==='samostatne_platby'?' selected':''}>Sám – len platby</option>
+          <option value="spolocne_vsetko"${u.podpis==='spolocne_vsetko'?' selected':''}>S ďalšou osobou – všetko</option>
+          <option value="spolocne_platby"${u.podpis==='spolocne_platby'?' selected':''}>S ďalšou osobou – len platby</option>
+        </select></div>
+      <div class="field"><label>Limit na podpis (€)</label>
+        <input type="number" data-f="limit" min="0" step="500" value="${esc(u.limit)}" placeholder="bez limitu"${u.podpis==='nie'?' disabled':''}></div>
+      <button class="del" data-del="${u.id}" title="Odstrániť používateľa" aria-label="Odstrániť používateľa">✕</button>
+    </div>`).join('');
+}
+
+userlist.addEventListener('input', e => {
+  const card = e.target.closest('.ucard'); if (!card) return;
+  const u = users.find(x => x.id === +card.dataset.id); if (!u) return;
+  u[e.target.dataset.f] = e.target.value;
+  if (e.target.dataset.f === 'podpis') {
+    const lim = card.querySelector('input[data-f=limit]');
+    lim.disabled = e.target.value === 'nie';
+    if (lim.disabled) { lim.value = ''; u.limit = ''; }
+  }
+  generate();
+});
+userlist.addEventListener('click', e => {
+  const del = e.target.closest('button[data-del]'); if (!del) return;
+  users = users.filter(u => u.id !== +del.dataset.del);
+  renderUsers(); generate();
+});
+
+document.getElementById('addUser').addEventListener('click', () => {
+  users.push(newUser()); renderUsers(); generate();
+  const last = userlist.querySelector('.ucard:last-child input[data-f=name]');
+  if (last) last.focus();
+});
+document.getElementById('loadExample').addEventListener('click', () => {
+  users = [
+    newUser({ name: 'Majiteľ', pristup: 'vsetko_admin', podpis: 'samostatne_vsetko' }),
+    newUser({ name: 'Štatutár 1', pristup: 'vsetko', podpis: 'spolocne_vsetko' }),
+    newUser({ name: 'Štatutár 2', pristup: 'vsetko', podpis: 'spolocne_vsetko' }),
+    newUser({ name: 'Účtovníčka 1', pristup: 'platby', podpis: 'spolocne_platby' }),
+    newUser({ name: 'Účtovníčka 2', pristup: 'platby', podpis: 'spolocne_platby' })
+  ];
+  renderUsers(); generate();
+});
+document.getElementById('clearAll').addEventListener('click', () => {
+  users = []; renderUsers(); generate();
+});
+
+const prahOn = document.getElementById('prahOn');
+const prahVal = document.getElementById('prahVal');
+prahOn.addEventListener('change', () => {
+  document.getElementById('prahWrap').style.display = prahOn.checked ? '' : 'none';
+  generate();
+});
+prahVal.addEventListener('input', generate);
+
+// ---------------- generovanie výstupu ----------------
+let textExport = '';
+
+function generate() {
+  const out = document.getElementById('vystup');
+  const warnEl = document.getElementById('warnings');
+  if (!users.length) {
+    warnEl.innerHTML = '';
+    out.innerHTML = '<div class="empty">Výstup sa zobrazí, keď pridáte aspoň jedného používateľa.</div>';
+    textExport = '';
+    return;
+  }
+  const prah = prahOn.checked ? Math.max(0, +prahVal.value || 0) : null;
+  const podpisovatelia = users.filter(u => u.podpis !== 'nie');
+  const clenovia = k => users.filter(u => u.podpis === k);
+  const warns = [];
+
+  // --- validácie ---
+  if (!users.some(u => u.pristup === 'vsetko_admin'))
+    warns.push({ t: 'Nikto nemá profil „Všetko vrátane administrácie“ — oprávnenia nebude možné spravovať online v aplikácii, len cez banku.', e: false });
+  const zadavatelia = users.filter(u => ['vsetko_admin', 'vsetko', 'platby'].includes(u.pristup));
+  if (zadavatelia.length && !podpisovatelia.length)
+    warns.push({ t: 'Platby bude mať kto zadávať, ale nikto ich nemôže podpísať — žiadna platba sa neodošle. Priraďte aspoň jednému používateľovi podpisovanie.', e: true });
+  const sv = clenovia('spolocne_vsetko'), sp = clenovia('spolocne_platby');
+  if (sv.length === 1)
+    warns.push({ t: `„${meno(sv[0])}“ podpisuje spoločne všetky operácie, ale v role je sám/sama — žiadosti nebude mať s kým podpísať. ${sp.length ? 'Platby vyrieši kombinácia s rolou „Dvaja spoločne – platby“ (pozri pravidlá), žiadosti nie.' : 'Pridajte ďalšieho člena roly alebo zmeňte na „Sám – všetko“.'}`, e: !sp.length });
+  if (sp.length === 1 && !sv.length)
+    warns.push({ t: `„${meno(sp[0])}“ podpisuje platby spoločne, ale nemá s kým — pravidlo sa nedá splniť. Pridajte druhého podpisujúceho alebo zmeňte na „Sám – len platby“.`, e: true });
+  if (prah !== null && podpisovatelia.length < 2)
+    warns.push({ t: 'Prah pre dva podpisy sa nedá uplatniť — podpisovať môže len jedna osoba. Platby nad prah by nemal kto druhý podpísať.', e: true });
+  users.filter(u => u.pristup === 'korp' && u.podpis !== 'nie' && u.podpis !== 'samostatne_vsetko' && u.podpis !== 'spolocne_vsetko')
+    .forEach(u => warns.push({ t: `„${meno(u)}“ má profil „Korporátne žiadosti“ (nevidí bežné účty), ale má podpisovať platby — zvážte iný profil práv alebo rozsah podpisovania „všetko“.`, e: false }));
+
+  // --- tabuľka 1: profily ---
+  const t1rows = users.map(u => [meno(u), PROFILY[u.pristup]]);
+
+  // --- tabuľka 2: roly ---
+  const t2rows = Object.keys(ROLY)
+    .map(k => ({ k, ms: clenovia(k) }))
+    .filter(x => x.ms.length)
+    .map(x => [ROLY[x.k], x.ms.map(meno).join(', ')]);
+
+  // --- tabuľka 3: pravidlá ---
+  const rules = [];
+  const skupinyPodlaLimitu = ms => {
+    const m = new Map();
+    ms.forEach(u => {
+      const l = u.limit === '' ? null : Math.max(0, +u.limit || 0);
+      const key = l === null ? 'x' : String(l);
+      if (!m.has(key)) m.set(key, { limit: l, mena: [] });
+      m.get(key).mena.push(meno(u));
+    });
+    return [...m.values()];
+  };
+  const limText = (l, cap) => {
+    const eff = [l, cap].filter(x => x !== null && x !== undefined);
+    if (!eff.length) return 'bez limitu';
+    return 'do ' + fmtE(Math.min(...eff));
+  };
+
+  // samostatné roly
+  [['samostatne_vsetko', 'Všetky operácie (platby aj žiadosti)'], ['samostatne_platby', 'Len platby']].forEach(([k, ops]) => {
+    const ms = clenovia(k); if (!ms.length) return;
+    const grp = skupinyPodlaLimitu(ms);
+    grp.forEach(g => {
+      const kto = `1× rola „${ROLY[k]}“` + (grp.length > 1 ? ` (${g.mena.join(', ')})` : '');
+      if (k === 'samostatne_vsetko' && prah !== null) {
+        rules.push({ n: 'Žiadosti – samostatne', o: 'Len žiadosti', kto, l: limText(g.limit) });
+        rules.push({ n: `Platby do ${fmtE(prah)} – samostatne`, o: 'Len platby', kto, l: limText(g.limit, prah) });
+      } else if (k === 'samostatne_platby' && prah !== null) {
+        rules.push({ n: `Platby do ${fmtE(prah)} – samostatne`, o: 'Len platby', kto, l: limText(g.limit, prah) });
+      } else {
+        rules.push({ n: k === 'samostatne_vsetko' ? 'Všetky operácie – samostatne' : 'Platby – samostatne', o: ops, kto, l: limText(g.limit) });
+      }
+    });
+  });
+
+  // spoločné roly
+  const spolLim = ms => {
+    const lims = ms.map(u => u.limit === '' ? null : Math.max(0, +u.limit || 0));
+    if (lims.some(l => l === null)) return limText(lims.filter(l => l !== null).length ? Math.min(...lims.filter(l => l !== null)) : null);
+    return limText(Math.min(...lims));
+  };
+  if (sv.length >= 2)
+    rules.push({ n: 'Všetky operácie – dvaja spoločne', o: 'Všetky operácie (platby aj žiadosti)', kto: `2× rola „${ROLY.spolocne_vsetko}“`, l: spolLim(sv) });
+  if (sp.length >= 2)
+    rules.push({ n: 'Platby – dvaja spoločne', o: 'Len platby', kto: `2× rola „${ROLY.spolocne_platby}“`, l: spolLim(sp) });
+  if (sp.length >= 1 && sv.length >= 1)
+    rules.push({ n: 'Platby – kombinácia rolí', o: 'Len platby', kto: `1× rola „${ROLY.spolocne_platby}“ + 1× rola „${ROLY.spolocne_vsetko}“`, l: spolLim(sp.concat(sv)) });
+
+  // prah: platby nad prah dvaja spoločne
+  if (prah !== null && podpisovatelia.length >= 2) {
+    const soloSigners = clenovia('samostatne_vsetko').concat(clenovia('samostatne_platby'));
+    if (soloSigners.length) {
+      const dostupne = Object.keys(ROLY).map(k => ({ k, n: clenovia(k).length })).filter(x => x.n > 0);
+      const combos = [];
+      dostupne.forEach(x => { if (x.n >= 2) combos.push(`2× rola „${ROLY[x.k]}“`); });
+      for (let i = 0; i < dostupne.length; i++)
+        for (let j = i + 1; j < dostupne.length; j++)
+          combos.push(`1× rola „${ROLY[dostupne[i].k]}“ + 1× rola „${ROLY[dostupne[j].k]}“`);
+      rules.push({ n: `Platby nad ${fmtE(prah)} – dvaja spoločne`, o: 'Len platby', kto: combos.join('; alebo '), l: 'bez limitu (resp. podľa limitov podpisujúcich)' });
+    }
+  }
+
+  // --- render ---
+  warnEl.innerHTML = warns.length
+    ? warns.map(w => `<div class="warnitem${w.e ? ' err' : ''}">${w.e ? '⛔' : '⚠️'} ${esc(w.t)}</div>`).join('')
+    : '<div class="okitem">✅ Konfigurácia je konzistentná — žiadne zistené problémy.</div>';
+
+  const tbl = (head, rows) => `<div class="table-wrap"><table><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+
+  out.innerHTML =
+    `<h4><span class="stepnum">1</span>Profily práv — priraďte každému používateľovi</h4>` +
+    tbl(['Používateľ', 'Profil práv (predpripravený bankou)'], t1rows.map(r => r.map(esc))) +
+    `<h4><span class="stepnum">2</span>Podpisové roly — vytvorte a zaraďte členov</h4>` +
+    (t2rows.length ? tbl(['Podpisová rola', 'Členovia'], t2rows.map(r => r.map(esc)))
+      : '<div class="empty">Nikto nepodpisuje — podpisové roly netreba.</div>') +
+    `<h4><span class="stepnum">3</span>Podpisové pravidlá — nastavte operácie, podpisy a limity</h4>` +
+    (rules.length ? tbl(['Názov pravidla', 'Operácie', 'Kto podpisuje', 'Limit'],
+        rules.map(r => [esc(r.n), esc(r.o), esc(r.kto), `<span class="num">${esc(r.l)}</span>`]))
+      : '<div class="empty">Bez podpisujúcich nie sú potrebné žiadne pravidlá.</div>') +
+    `<h4><span class="stepnum">4</span>Postup zadania do systému</h4>
+     <ol class="steps">
+       <li>V administrácii Business Bankingu<sup>TB</sup> priraďte používateľom profily práv podľa tabuľky 1 (predpripravené profily banky).</li>
+       <li>Vytvorte podpisové roly podľa tabuľky 2 a zaraďte do nich uvedených členov.</li>
+       <li>Vytvorte podpisové pravidlá podľa tabuľky 3 — pri každom nastavte operácie, počet podpisov a limit.</li>
+       ${warns.length ? '<li><strong>Najprv však vyriešte upozornenia vyššie.</strong></li>' : ''}
+     </ol>`;
+
+  // --- textový export ---
+  const pad = (s, n) => (s + ' '.repeat(n)).slice(0, Math.max(n, s.length));
+  let txt = 'NÁVRH KONFIGURÁCIE OPRÁVNENÍ — Business Banking\n' + '='.repeat(60) + '\n\n1) PROFILY PRÁV\n';
+  t1rows.forEach(r => txt += `   ${pad(r[0], 24)} → ${r[1]}\n`);
+  txt += '\n2) PODPISOVÉ ROLY\n';
+  t2rows.length ? t2rows.forEach(r => txt += `   ${pad(r[0], 28)} členovia: ${r[1]}\n`) : txt += '   (žiadne)\n';
+  txt += '\n3) PODPISOVÉ PRAVIDLÁ\n';
+  rules.length ? rules.forEach(r => txt += `   • ${r.n}\n     operácie: ${r.o}\n     podpisuje: ${r.kto}\n     limit: ${r.l}\n`) : txt += '   (žiadne)\n';
+  if (warns.length) { txt += '\nUPOZORNENIA\n'; warns.forEach(w => txt += `   ${w.e ? '[!]' : '[i]'} ${w.t}\n`); }
+  textExport = txt;
+}
+
+document.getElementById('copyBtn').addEventListener('click', async e => {
+  if (!textExport) return;
+  try { await navigator.clipboard.writeText(textExport); e.target.textContent = '✅ Skopírované'; }
+  catch { e.target.textContent = '⚠️ Kopírovanie zlyhalo'; }
+  setTimeout(() => e.target.textContent = '📋 Kopírovať ako text', 1800);
+});
+document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+renderUsers();
+generate();
+
+// ---------------- simulátor ----------------
 const suma = document.getElementById('suma');
 const sumaVal = document.getElementById('sumaVal');
 const pravidlo = document.getElementById('pravidlo');
 const limitSel = document.getElementById('limit');
 const flow = document.getElementById('flow');
 const simText = document.getElementById('simText');
-const fmt = n => n.toLocaleString('sk-SK') + ' €';
 
 function renderSim() {
-  const s = +suma.value;
-  const lim = +limitSel.value;
-  sumaVal.textContent = fmt(s);
+  const s = +suma.value, lim = +limitSel.value;
+  sumaVal.textContent = fmtE(s);
   let podpisy = 1;
   if (pravidlo.value === 'vzdydva') podpisy = 2;
   if (pravidlo.value === 'dvojca' && s > 10000) podpisy = 2;
   const nadLimit = s > lim;
-
-  const steps = [];
-  steps.push({ t: 'Vytvorenie platby', d: 'používateľ s aktívnym profilom práv pripraví príkaz', cls: 'on' });
-  for (let i = 1; i <= podpisy; i++) {
-    steps.push({
-      t: (podpisy > 1 ? i + '. ' : '') + 'podpis',
-      d: nadLimit ? 'zablokované limitom v pravidle' : 'podpíše člen podpisovej roly',
-      cls: nadLimit ? 'block' : 'on'
-    });
-  }
-  steps.push({
-    t: nadLimit ? 'Neodoslané' : 'Odoslanie do banky',
-    d: nadLimit ? 'suma prekračuje limit pravidla' : 'pravidlo splnené, banka platbu spracuje',
-    cls: nadLimit ? 'block' : 'on'
-  });
-  flow.innerHTML = steps.map(x =>
-    `<div class="step ${x.cls}"><strong>${x.t}</strong>${x.d}</div>`).join('');
-
+  const steps = [{ t: 'Vytvorenie platby', d: 'používateľ s aktívnym profilom práv pripraví príkaz', c: 'on' }];
+  for (let i = 1; i <= podpisy; i++)
+    steps.push({ t: (podpisy > 1 ? i + '. ' : '') + 'podpis', d: nadLimit ? 'zablokované limitom v pravidle' : 'podpíše člen podpisovej roly', c: nadLimit ? 'block' : 'on' });
+  steps.push({ t: nadLimit ? 'Neodoslané' : 'Odoslanie do banky', d: nadLimit ? 'suma prekračuje limit pravidla' : 'pravidlo splnené, banka platbu spracuje', c: nadLimit ? 'block' : 'on' });
+  flow.innerHTML = steps.map(x => `<div class="step ${x.c}"><strong>${x.t}</strong>${x.d}</div>`).join('');
   simText.textContent = nadLimit
-    ? `Platba ${fmt(s)} prekračuje limit podpisového pravidla (${fmt(lim)}). Musí ju podpísať používateľ/rola s pravidlom s vyšším limitom, alebo treba limit v pravidle upraviť.`
-    : (podpisy === 2
-      ? `Platbu ${fmt(s)} musia podpísať dvaja členovia podpisových rolí podľa pravidla — až potom ju banka spracuje.`
-      : `Na platbu ${fmt(s)} stačí podľa pravidla jeden podpis.`);
+    ? `Platba ${fmtE(s)} prekračuje limit podpisového pravidla (${fmtE(lim)}). Musí ju podpísať používateľ/rola s pravidlom s vyšším limitom.`
+    : (podpisy === 2 ? `Platbu ${fmtE(s)} musia podpísať dvaja — až potom ju banka spracuje.` : `Na platbu ${fmtE(s)} stačí podľa pravidla jeden podpis.`);
 }
 [suma, pravidlo, limitSel].forEach(el => el.addEventListener('input', renderSim));
 renderSim();
-
-// ---------- sprievodca ----------
-const odpovede = {};
-const qRozsah = document.getElementById('q-rozsah');
-document.querySelectorAll('.wizard .q').forEach(q => {
-  q.querySelectorAll('button').forEach(btn => {
-    btn.addEventListener('click', () => {
-      q.querySelectorAll('button').forEach(b => b.classList.toggle('sel', b === btn));
-      odpovede[q.dataset.q] = btn.dataset.v;
-      if (q.dataset.q === 'podpis') {
-        const podpisuje = btn.dataset.v !== 'nie';
-        qRozsah.classList.toggle('hidden', !podpisuje);
-        if (!podpisuje) delete odpovede.rozsah;
-      }
-      vyhodnot();
-    });
-  });
-});
-
-function vyhodnot() {
-  const { ucty, admin, korp, podpis, rozsah } = odpovede;
-  const hotovo = ucty && admin && korp && podpis && (podpis === 'nie' || rozsah);
-  if (!hotovo) return;
-
-  let profil, note = [];
-  if (admin === 'ano') {
-    profil = 'Všetko vrátane administrácie';
-    note.push('Osoba bude vidieť a zadávať všetko a navyše online spravovať oprávnenia ostatných používateľov. Tento profil dávajte uvážlivo — typicky majiteľovi či konateľovi.');
-  } else if (ucty === 'vsetko' || admin === 'prezerat') {
-    profil = 'Všetko okrem administrácie';
-    note.push('Osoba bude vidieť a zadávať všetko vrátane žiadostí ku korporátnym produktom; oprávnenia ostatných používateľov bude môcť len prezerať.');
-    if (ucty !== 'vsetko') note.push('Ak sú práva k účtom priveľké, banka vie pripraviť aj individuálny (užší) profil.');
-  } else if (ucty === 'platby') {
-    profil = 'Zadávanie platieb';
-    note.push('Osoba bude prezerať účty, obraty a debetné karty a zadávať platby. Kartové účty ani administráciu neuvidí.');
-    if (korp === 'ano') note.push('Pozor: tento profil nepokrýva korporátne žiadosti — zvážte profil „Všetko okrem administrácie“ alebo individuálny profil.');
-  } else if (korp === 'ano') {
-    profil = 'Korporátne žiadosti';
-    note.push('Osoba bude zadávať žiadosti ku korporátnym produktom (záruky, faktoring, úverové čerpania); bežné ani kartové účty neuvidí.');
-  } else if (ucty === 'prezerat') {
-    profil = 'Obraty a výpisy';
-    note.push('Osoba bude iba prezerať účty, obraty, výpisy a debetné karty — nič nezadáva. Vhodné pre audítora či reporting.');
-  } else {
-    profil = 'Žiadny profil — prístup zatiaľ netreba';
-    note.push('Podľa odpovedí táto osoba prístup do aplikácie nepotrebuje.');
-  }
-
-  let rola;
-  if (podpis === 'nie' || profil.startsWith('Žiadny')) {
-    rola = 'Bez podpisovej roly';
-    if (podpis === 'nie') note.push('Osoba pripraví operácie, ale odošlú sa až po podpise oprávnených osôb.');
-  } else if (podpis === 'samostatne') {
-    rola = rozsah === 'vsetko' ? 'Samostatne – všetko' : 'Samostatne – platby';
-  } else {
-    rola = rozsah === 'vsetko' ? 'Dvaja spoločne – všetko' : 'Dvaja spoločne – platby';
-    note.push('Nezabudnite v podpisovom pravidle nastaviť, s kým podpisuje — napr. dvaja z tej istej roly, alebo v kombinácii s inou rolou.');
-  }
-
-  const r = document.getElementById('wresult');
-  document.getElementById('wprofil').textContent = profil;
-  document.getElementById('wrola').textContent = rola;
-  document.getElementById('wpopis').textContent = note.join(' ');
-  r.classList.add('show');
-  r.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-}
 </script>
+<!-- app-end -->
 </body>
 </html>
