@@ -14,8 +14,6 @@ konfiguráciu používateľských práv v aplikácii" (Business BankingTB).
   administrátor, nesplniteľné spoločné podpisovanie, platby bez podpisujúceho…)
   a vygeneruje presnú maticu na zadanie do systému: profily práv, podpisové
   roly s členmi a podpisové pravidlá s limitmi, vrátane exportu do textu a tlače.
-  rola a podpisové pravidlo, plus prehľad hlavných funkcionalít aplikácie
-  (účty, platby, karty, žiadosti, administrácia).
 - **Profily práv** – tabuľka piatich profilov predpripravených bankou
   (Všetko vrátane administrácie, Všetko okrem administrácie, Zadávanie platieb,
   Obraty a výpisy, Korporátne žiadosti) s rozpisom aktívnych/pasívnych práv
