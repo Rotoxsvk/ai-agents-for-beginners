@@ -4,21 +4,27 @@ Jednosúborová webová aplikácia (`index.html`), ktorá klientom zrozumiteľne
 aké oprávnenia si môžu vybrať a nastaviť používateľom vo firemnom elektronickom
 bankovníctve (Business banking).
 
+Obsah vychádza z oficiálneho dokumentu Tatra banky „Pomôcka pre jednoduchú
+konfiguráciu používateľských práv v aplikácii" (Business BankingTB).
+
 ## Čo aplikácia obsahuje
 
-- **Roly** – štyri základné úrovne prístupu (pasívny náhľad, aktívny prístup,
-  podpisové právo, administrátor) s odporúčaním, pre koho sa hodia.
-- **Matica práv** – interaktívna tabuľka operácií (zobraziť, vytvoriť, zmeniť,
-  vymazať, importovať, podpísať, odvolať, spravovať používateľov) s vysvetlením
-  po kliknutí na riadok.
-- **Podpisové pravidlá** – simulátor autorizácie platby: suma, podpisové pravidlo
-  (samostatne / kombinované / vždy dva podpisy) a denný limit, s vizualizáciou
-  celého toku platby.
-- **Sprievodca výberom** – krátky dotazník (4 otázky), ktorý odporučí vhodný
-  profil práv pre konkrétnu osobu.
-- **Slovník a dobré praxe** – vysvetlenie pojmov (profil práv, disponent,
-  podpisová rola, limit…) a bezpečnostné odporúčania (princíp najmenších práv,
-  princíp štyroch očí, revízia prístupov).
+- **Ako to funguje** – tri stavebné prvky oprávnení: profil práv, podpisová
+  rola a podpisové pravidlo, plus prehľad hlavných funkcionalít aplikácie
+  (účty, platby, karty, žiadosti, administrácia).
+- **Profily práv** – tabuľka piatich profilov predpripravených bankou
+  (Všetko vrátane administrácie, Všetko okrem administrácie, Zadávanie platieb,
+  Obraty a výpisy, Korporátne žiadosti) s rozpisom aktívnych/pasívnych práv
+  pre bežné účty, kartové účty, ostatné produkty a administráciu.
+- **Podpisovanie** – štyri predpripravené podpisové roly (Samostatne/Dvaja
+  spoločne × všetko/platby) a interaktívny simulátor podpisového pravidla
+  (suma, počet podpisov, limit) s vizualizáciou toku platby.
+- **Sprievodca výberom** – dotazník (5 otázok), ktorý odporučí predpripravený
+  profil práv aj podpisovú rolu pre konkrétnu osobu.
+- **Modelový príklad** – ilustračná konfigurácia firmy s 5 používateľmi
+  (majiteľ, 2 štatutári, 2 účtovníci) vrátane podpisových pravidiel.
+- **Slovník a dobré praxe** – vysvetlenie pojmov a bezpečnostné odporúčania
+  (princíp najmenších práv, princíp štyroch očí, revízia prístupov).
 
 ## Spustenie
 
