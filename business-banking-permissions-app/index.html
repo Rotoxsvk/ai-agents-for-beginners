@@ -114,6 +114,7 @@
   .cell.aktivne { background: var(--ok-soft); color: var(--ok); }
   .cell.pasivne { background: var(--warn-soft); color: var(--warn); }
   .cell.ziadne  { background: var(--surface-2); color: var(--text-soft); }
+  .cell.indiv   { background: var(--accent-soft); color: var(--accent); }
   td small { display: block; color: var(--text-soft); font-size: .76rem; line-height: 1.35; }
   .hint {
     background: var(--accent-soft); border-left: 4px solid var(--accent);
@@ -321,6 +322,32 @@
   </div>
   <div class="hint">💡 <strong>Aktívne</strong> = môže operácie vykonávať. <strong>Pasívne</strong> = iba prezeranie.
   Podpisovanie riešia podpisové roly a pravidlá — pozrite záložku Podpisovanie.</div>
+
+  <h3 class="sub">Čo ak žiadny predpripravený profil nesedí?</h3>
+  <p class="lead">Typický príklad: človek má <strong>zadávať žiadosti</strong> a <strong>vidieť účty</strong>,
+  ale <strong>nemá zadávať platby</strong>. Táto kombinácia v piatich profiloch chýba:</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Uvažovaný profil</th><th>Vidí bežné účty</th><th>Zadáva žiadosti</th><th>Zadáva platby</th><th>Verdikt</th></tr></thead>
+      <tbody>
+        <tr><td>Obraty a výpisy</td><td><span class="cell pasivne">Áno (pasívne)</span></td><td><span class="cell ziadne">Nie</span></td><td><span class="cell ziadne">Nie</span></td><td><small>Žiadosti chýbajú.</small></td></tr>
+        <tr><td>Korporátne žiadosti</td><td><span class="cell ziadne">Nie</span></td><td><span class="cell aktivne">Áno (korporátne)</span></td><td><span class="cell ziadne">Nie</span></td><td><small>Nevidí účty ani výpisy.</small></td></tr>
+        <tr><td>Zadávanie platieb</td><td><span class="cell aktivne">Áno</span></td><td><span class="cell ziadne">Nie</span></td><td><span class="cell aktivne">Áno</span></td><td><small>Priveľa — platby zadávať nemá.</small></td></tr>
+        <tr><td>Všetko okrem administrácie</td><td><span class="cell aktivne">Áno</span></td><td><span class="cell aktivne">Áno</span></td><td><span class="cell aktivne">Áno</span></td><td><small>Priveľa — platby zadávať nemá.</small></td></tr>
+        <tr><td><strong>Individuálny profil</strong> <span class="cell indiv">na dohodu s bankou</span></td><td><span class="cell pasivne">Áno (pasívne)</span></td><td><span class="cell aktivne">Áno</span></td><td><span class="cell ziadne">Nie</span></td><td><small>Presne to, čo klient chce.</small></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="hint">💡 Riešenie závisí od toho, čo znamená „nevedieť poslať platby“:<br>
+  <strong>a) Nemá platby ani zadávať</strong> → potrebujete <strong>individuálny profil</strong>: bežné účty pasívne
+  (prezeranie účtov, obratov, výpisov) + aktívne zadávanie žiadostí. Vyžiadajte si ho od banky.<br>
+  <strong>b) Pripraviť platbu môže, len ju nesmie odoslať</strong> → stačí predpripravený profil
+  <strong>„Zadávanie platieb“</strong> a <strong>žiadna podpisová rola</strong>. Bez podpisu sa platba do banky nedostane —
+  a nemusíte nič dojednávať navyše. Toto je najčastejšie nastavenie pre účtovníkov.</div>
+  <div class="hint">📌 Pozor na typ žiadosti — nie všetky patria pod ten istý profil: žiadosti k účtom
+  (zrušenie oprávnených osôb) idú cez bežné účty, žiadosti ku kartám (náhradná karta, PIN, rámec)
+  cez kartové účty a záruky, faktoring či čerpanie úveru cez ostatné bankové produkty.
+  Banke preto povedzte, ktoré z nich má osoba zadávať.</div>
 </section>
 
 <!-- ====================== PODPISOVANIE ====================== -->
@@ -335,6 +362,10 @@
     <div class="card"><div class="icon">👥</div><h3>Dvaja spoločne – všetko</h3><p>Podpisuje všetky operácie vždy s ďalšou osobou.</p><div class="fit">Typicky štatutári konajúci spoločne.</div></div>
     <div class="card"><div class="icon">👥</div><h3>Dvaja spoločne – platby</h3><p>Podpisuje len platby, vždy s ďalšou osobou.</p><div class="fit">Typicky účtovníci.</div></div>
   </div>
+  <div class="hint">📌 Všimnite si, že medzi predpripravenými rolami <strong>nie je rola „len žiadosti“</strong> —
+  pokrývajú buď všetko, alebo len platby. Ak má niekto podpisovať žiadosti, ale nie platby,
+  dohodnite si s bankou individuálnu rolu a pravidlo s operáciami obmedzenými na žiadosti.
+  Konfigurátor s touto možnosťou počíta a označí ju ako individuálnu.</div>
 
   <h3 class="sub">Vyskúšajte si, ako podpisové pravidlo funguje</h3>
   <div class="sim">
@@ -431,18 +462,25 @@ nav.addEventListener('click', e => {
 });
 
 // ---------------- dáta ----------------
+// std = profil/rola je medzi predpripravenými bankou; platby/ziadosti = čo daná osoba zadáva, resp. podpisuje
 const PROFILY = {
-  vsetko_admin: 'Všetko vrátane administrácie',
-  vsetko: 'Všetko okrem administrácie',
-  platby: 'Zadávanie platieb',
-  prezerat: 'Obraty a výpisy',
-  korp: 'Korporátne žiadosti'
+  vsetko_admin: { n: 'Všetko vrátane administrácie', std: true, platby: true, ziadosti: true },
+  vsetko: { n: 'Všetko okrem administrácie', std: true, platby: true, ziadosti: true },
+  platby: { n: 'Zadávanie platieb', std: true, platby: true, ziadosti: false },
+  ziadosti_ucty: {
+    n: 'Individuálny profil: žiadosti + náhľad na účty', std: false, platby: false, ziadosti: true,
+    pozn: 'Žiadny z piatich predpripravených profilov to nepokrýva. Vyžiadajte si od banky individuálny profil: bežné účty pasívne (prezeranie účtov, obratov, výpisov a debetných kariet) BEZ zadávania platieb + aktívne zadávanie žiadostí.'
+  },
+  prezerat: { n: 'Obraty a výpisy', std: true, platby: false, ziadosti: false },
+  korp: { n: 'Korporátne žiadosti', std: true, platby: false, ziadosti: true }
 };
 const ROLY = {
-  samostatne_vsetko: 'Samostatne – všetko',
-  samostatne_platby: 'Samostatne – platby',
-  spolocne_vsetko: 'Dvaja spoločne – všetko',
-  spolocne_platby: 'Dvaja spoločne – platby'
+  samostatne_vsetko: { n: 'Samostatne – všetko', std: true, k: 1, platby: true, ziadosti: true },
+  samostatne_platby: { n: 'Samostatne – platby', std: true, k: 1, platby: true, ziadosti: false },
+  samostatne_ziadosti: { n: 'Samostatne – žiadosti', std: false, k: 1, platby: false, ziadosti: true },
+  spolocne_vsetko: { n: 'Dvaja spoločne – všetko', std: true, k: 2, platby: true, ziadosti: true },
+  spolocne_platby: { n: 'Dvaja spoločne – platby', std: true, k: 2, platby: true, ziadosti: false },
+  spolocne_ziadosti: { n: 'Dvaja spoločne – žiadosti', std: false, k: 2, platby: false, ziadosti: true }
 };
 let seq = 0;
 let users = [];
@@ -473,16 +511,19 @@ function renderUsers() {
           <option value="vsetko_admin"${u.pristup==='vsetko_admin'?' selected':''}>Všetko + správa používateľov</option>
           <option value="vsetko"${u.pristup==='vsetko'?' selected':''}>Všetko (bez správy používateľov)</option>
           <option value="platby"${u.pristup==='platby'?' selected':''}>Zadávať platby (vidí účty a výpisy)</option>
+          <option value="ziadosti_ucty"${u.pristup==='ziadosti_ucty'?' selected':''}>Zadávať žiadosti + vidieť účty — bez platieb</option>
           <option value="prezerat"${u.pristup==='prezerat'?' selected':''}>Len prezerať účty a výpisy</option>
-          <option value="korp"${u.pristup==='korp'?' selected':''}>Len korporátne žiadosti (záruky, faktoring, úver)</option>
+          <option value="korp"${u.pristup==='korp'?' selected':''}>Len korporátne žiadosti (nevidí účty)</option>
         </select></div>
       <div class="field"><label>Ako má podpisovať</label>
         <select data-f="podpis">
           <option value="nie"${u.podpis==='nie'?' selected':''}>Nepodpisuje</option>
           <option value="samostatne_vsetko"${u.podpis==='samostatne_vsetko'?' selected':''}>Sám – všetko (platby aj žiadosti)</option>
           <option value="samostatne_platby"${u.podpis==='samostatne_platby'?' selected':''}>Sám – len platby</option>
+          <option value="samostatne_ziadosti"${u.podpis==='samostatne_ziadosti'?' selected':''}>Sám – len žiadosti</option>
           <option value="spolocne_vsetko"${u.podpis==='spolocne_vsetko'?' selected':''}>S ďalšou osobou – všetko</option>
           <option value="spolocne_platby"${u.podpis==='spolocne_platby'?' selected':''}>S ďalšou osobou – len platby</option>
+          <option value="spolocne_ziadosti"${u.podpis==='spolocne_ziadosti'?' selected':''}>S ďalšou osobou – len žiadosti</option>
         </select></div>
       <div class="field"><label>Limit na podpis (€)</label>
         <input type="number" data-f="limit" min="0" step="500" value="${esc(u.limit)}" placeholder="bez limitu"${u.podpis==='nie'?' disabled':''}></div>
@@ -547,34 +588,66 @@ function generate() {
     return;
   }
   const prah = prahOn.checked ? Math.max(0, +prahVal.value || 0) : null;
-  const podpisovatelia = users.filter(u => u.podpis !== 'nie');
   const clenovia = k => users.filter(u => u.podpis === k);
+  const rolesUsed = Object.keys(ROLY).filter(k => clenovia(k).length);
+  const duoUsed = rolesUsed.filter(k => ROLY[k].k === 2);
   const warns = [];
+  const opsText = (p, z) => p && z ? 'Všetky operácie (platby aj žiadosti)' : p ? 'Len platby' : z ? 'Len žiadosti' : null;
+  const opsName = (p, z) => p && z ? 'Všetky operácie' : p ? 'Platby' : z ? 'Žiadosti' : null;
+  const prekryv = (a, b) => ({ p: ROLY[a].platby && ROLY[b].platby, z: ROLY[a].ziadosti && ROLY[b].ziadosti });
+  // typ = 'platby' | 'ziadosti': vie daný typ operácie vôbec niekto podpísať?
+  const viePodpisat = typ => rolesUsed.some(k => ROLY[k].k === 1 && ROLY[k][typ])
+    || duoUsed.filter(k => ROLY[k][typ]).reduce((s, k) => s + clenovia(k).length, 0) >= 2;
 
   // --- validácie ---
+  const zadavaPlatby = users.filter(u => PROFILY[u.pristup].platby);
+  const zadavaZiadosti = users.filter(u => PROFILY[u.pristup].ziadosti);
   if (!users.some(u => u.pristup === 'vsetko_admin'))
     warns.push({ t: 'Nikto nemá profil „Všetko vrátane administrácie“ — oprávnenia nebude možné spravovať online v aplikácii, len cez banku.', e: false });
-  const zadavatelia = users.filter(u => ['vsetko_admin', 'vsetko', 'platby'].includes(u.pristup));
-  if (zadavatelia.length && !podpisovatelia.length)
-    warns.push({ t: 'Platby bude mať kto zadávať, ale nikto ich nemôže podpísať — žiadna platba sa neodošle. Priraďte aspoň jednému používateľovi podpisovanie.', e: true });
-  const sv = clenovia('spolocne_vsetko'), sp = clenovia('spolocne_platby');
-  if (sv.length === 1)
-    warns.push({ t: `„${meno(sv[0])}“ podpisuje spoločne všetky operácie, ale v role je sám/sama — žiadosti nebude mať s kým podpísať. ${sp.length ? 'Platby vyrieši kombinácia s rolou „Dvaja spoločne – platby“ (pozri pravidlá), žiadosti nie.' : 'Pridajte ďalšieho člena roly alebo zmeňte na „Sám – všetko“.'}`, e: !sp.length });
-  if (sp.length === 1 && !sv.length)
-    warns.push({ t: `„${meno(sp[0])}“ podpisuje platby spoločne, ale nemá s kým — pravidlo sa nedá splniť. Pridajte druhého podpisujúceho alebo zmeňte na „Sám – len platby“.`, e: true });
-  if (prah !== null && podpisovatelia.length < 2)
-    warns.push({ t: 'Prah pre dva podpisy sa nedá uplatniť — podpisovať môže len jedna osoba. Platby nad prah by nemal kto druhý podpísať.', e: true });
-  users.filter(u => u.pristup === 'korp' && u.podpis !== 'nie' && u.podpis !== 'samostatne_vsetko' && u.podpis !== 'spolocne_vsetko')
-    .forEach(u => warns.push({ t: `„${meno(u)}“ má profil „Korporátne žiadosti“ (nevidí bežné účty), ale má podpisovať platby — zvážte iný profil práv alebo rozsah podpisovania „všetko“.`, e: false }));
+  if (zadavaPlatby.length && !viePodpisat('platby'))
+    warns.push({ t: 'Platby bude mať kto zadávať, ale nikto ich nemôže podpísať — žiadna platba sa neodošle. Priraďte aspoň jednému používateľovi podpisovanie platieb.', e: true });
+  if (zadavaZiadosti.length && !viePodpisat('ziadosti'))
+    warns.push({ t: 'Žiadosti bude mať kto zadávať, ale nikto ich nemôže podpísať — žiadosť sa neodošle do banky. Podpisové roly „len platby“ na žiadosti nestačia.', e: true });
+  duoUsed.filter(k => clenovia(k).length === 1).forEach(k => {
+    const kto = meno(clenovia(k)[0]);
+    const partneri = duoUsed.filter(j => j !== k && clenovia(j).length >= 1)
+      .map(j => Object.assign({ j }, prekryv(k, j))).filter(x => x.p || x.z);
+    if (!partneri.length) {
+      warns.push({ t: `„${kto}“ podpisuje spoločne (rola „${ROLY[k].n}“), ale nemá s kým — pravidlo sa nedá splniť. Pridajte do roly druhého člena alebo zmeňte podpisovanie na samostatné.`, e: true });
+    } else {
+      const chyba = ROLY[k].platby && !partneri.some(x => x.p) ? 'platby'
+        : ROLY[k].ziadosti && !partneri.some(x => x.z) ? 'žiadosti' : null;
+      warns.push({
+        t: `„${kto}“ je v role „${ROLY[k].n}“ sám/sama — podpíše len v kombinácii s rolou ${partneri.map(x => `„${ROLY[x.j].n}“`).join(' alebo ')} (pozri pravidlá nižšie).`
+          + (chyba ? ` Pre ${chyba} však vhodného partnera nemá — doplňte druhého člena roly.` : ''),
+        e: !!chyba
+      });
+    }
+  });
+  if (prah !== null && rolesUsed.filter(k => ROLY[k].platby).reduce((s, k) => s + clenovia(k).length, 0) < 2)
+    warns.push({ t: 'Prah pre dva podpisy sa nedá uplatniť — platby môže podpísať menej ako dve osoby.', e: true });
+  const indivP = users.filter(u => !PROFILY[u.pristup].std);
+  if (indivP.length)
+    warns.push({ t: `${indivP.map(u => `„${meno(u)}“`).join(', ')} — tento profil nie je medzi piatimi profilmi predpripravenými bankou. Vyžiadajte si individuálne nastavenie profilu podľa popisu v tabuľke 1.`, e: false });
+  const indivR = rolesUsed.filter(k => !ROLY[k].std);
+  if (indivR.length)
+    warns.push({ t: `Rola ${indivR.map(k => `„${ROLY[k].n}“`).join(', ')} nie je medzi rolami predpripravenými bankou (tie pokrývajú „všetko“ alebo „len platby“) — rolu aj zodpovedajúce pravidlo si dohodnite s bankou.`, e: false });
 
   // --- tabuľka 1: profily ---
-  const t1rows = users.map(u => [meno(u), PROFILY[u.pristup]]);
+  const t1plain = users.map(u => [meno(u), PROFILY[u.pristup].n]);
+  const t1rows = users.map(u => {
+    const P = PROFILY[u.pristup];
+    return [esc(meno(u)),
+      esc(P.n) + (P.std ? '' : ' <span class="cell indiv">individuálne</span>')
+        + (P.pozn ? `<small>${esc(P.pozn)}</small>` : '')];
+  });
 
   // --- tabuľka 2: roly ---
-  const t2rows = Object.keys(ROLY)
-    .map(k => ({ k, ms: clenovia(k) }))
-    .filter(x => x.ms.length)
-    .map(x => [ROLY[x.k], x.ms.map(meno).join(', ')]);
+  const t2plain = rolesUsed.map(k => [ROLY[k].n, clenovia(k).map(meno).join(', ')]);
+  const t2rows = rolesUsed.map(k => [
+    esc(ROLY[k].n) + (ROLY[k].std ? '' : ' <span class="cell indiv">individuálne</span>'),
+    esc(clenovia(k).map(meno).join(', '))
+  ]);
 
   // --- tabuľka 3: pravidlá ---
   const rules = [];
@@ -590,52 +663,56 @@ function generate() {
   };
   const limText = (l, cap) => {
     const eff = [l, cap].filter(x => x !== null && x !== undefined);
-    if (!eff.length) return 'bez limitu';
-    return 'do ' + fmtE(Math.min(...eff));
+    return eff.length ? 'do ' + fmtE(Math.min.apply(null, eff)) : 'bez limitu';
+  };
+  const spolLim = ms => {
+    const lims = ms.map(u => u.limit === '' ? null : Math.max(0, +u.limit || 0)).filter(l => l !== null);
+    return limText(lims.length ? Math.min.apply(null, lims) : null);
   };
 
   // samostatné roly
-  [['samostatne_vsetko', 'Všetky operácie (platby aj žiadosti)'], ['samostatne_platby', 'Len platby']].forEach(([k, ops]) => {
-    const ms = clenovia(k); if (!ms.length) return;
-    const grp = skupinyPodlaLimitu(ms);
+  rolesUsed.filter(k => ROLY[k].k === 1).forEach(k => {
+    const R = ROLY[k];
+    const grp = skupinyPodlaLimitu(clenovia(k));
     grp.forEach(g => {
-      const kto = `1× rola „${ROLY[k]}“` + (grp.length > 1 ? ` (${g.mena.join(', ')})` : '');
-      if (k === 'samostatne_vsetko' && prah !== null) {
-        rules.push({ n: 'Žiadosti – samostatne', o: 'Len žiadosti', kto, l: limText(g.limit) });
-        rules.push({ n: `Platby do ${fmtE(prah)} – samostatne`, o: 'Len platby', kto, l: limText(g.limit, prah) });
-      } else if (k === 'samostatne_platby' && prah !== null) {
+      const kto = `1× rola „${R.n}“` + (grp.length > 1 ? ` (${g.mena.join(', ')})` : '');
+      if (prah !== null && R.platby) {
+        if (R.ziadosti) rules.push({ n: 'Žiadosti – samostatne', o: 'Len žiadosti', kto, l: limText(g.limit) });
         rules.push({ n: `Platby do ${fmtE(prah)} – samostatne`, o: 'Len platby', kto, l: limText(g.limit, prah) });
       } else {
-        rules.push({ n: k === 'samostatne_vsetko' ? 'Všetky operácie – samostatne' : 'Platby – samostatne', o: ops, kto, l: limText(g.limit) });
+        rules.push({ n: `${opsName(R.platby, R.ziadosti)} – samostatne`, o: opsText(R.platby, R.ziadosti), kto, l: limText(g.limit) });
       }
     });
   });
 
-  // spoločné roly
-  const spolLim = ms => {
-    const lims = ms.map(u => u.limit === '' ? null : Math.max(0, +u.limit || 0));
-    if (lims.some(l => l === null)) return limText(lims.filter(l => l !== null).length ? Math.min(...lims.filter(l => l !== null)) : null);
-    return limText(Math.min(...lims));
-  };
-  if (sv.length >= 2)
-    rules.push({ n: 'Všetky operácie – dvaja spoločne', o: 'Všetky operácie (platby aj žiadosti)', kto: `2× rola „${ROLY.spolocne_vsetko}“`, l: spolLim(sv) });
-  if (sp.length >= 2)
-    rules.push({ n: 'Platby – dvaja spoločne', o: 'Len platby', kto: `2× rola „${ROLY.spolocne_platby}“`, l: spolLim(sp) });
-  if (sp.length >= 1 && sv.length >= 1)
-    rules.push({ n: 'Platby – kombinácia rolí', o: 'Len platby', kto: `1× rola „${ROLY.spolocne_platby}“ + 1× rola „${ROLY.spolocne_vsetko}“`, l: spolLim(sp.concat(sv)) });
+  // spoločné roly — dvaja z tej istej roly
+  duoUsed.filter(k => clenovia(k).length >= 2).forEach(k => {
+    const R = ROLY[k];
+    rules.push({ n: `${opsName(R.platby, R.ziadosti)} – dvaja spoločne`, o: opsText(R.platby, R.ziadosti), kto: `2× rola „${R.n}“`, l: spolLim(clenovia(k)) });
+  });
 
-  // prah: platby nad prah dvaja spoločne
-  if (prah !== null && podpisovatelia.length >= 2) {
-    const soloSigners = clenovia('samostatne_vsetko').concat(clenovia('samostatne_platby'));
-    if (soloSigners.length) {
-      const dostupne = Object.keys(ROLY).map(k => ({ k, n: clenovia(k).length })).filter(x => x.n > 0);
-      const combos = [];
-      dostupne.forEach(x => { if (x.n >= 2) combos.push(`2× rola „${ROLY[x.k]}“`); });
-      for (let i = 0; i < dostupne.length; i++)
-        for (let j = i + 1; j < dostupne.length; j++)
-          combos.push(`1× rola „${ROLY[dostupne[i].k]}“ + 1× rola „${ROLY[dostupne[j].k]}“`);
-      rules.push({ n: `Platby nad ${fmtE(prah)} – dvaja spoločne`, o: 'Len platby', kto: combos.join('; alebo '), l: 'bez limitu (resp. podľa limitov podpisujúcich)' });
+  // spoločné roly — kombinácie dvoch rolí (len v prieniku ich operácií)
+  for (let i = 0; i < duoUsed.length; i++)
+    for (let j = i + 1; j < duoUsed.length; j++) {
+      const ov = prekryv(duoUsed[i], duoUsed[j]);
+      if (!ov.p && !ov.z) continue;
+      rules.push({
+        n: `${opsName(ov.p, ov.z)} – kombinácia rolí`, o: opsText(ov.p, ov.z),
+        kto: `1× rola „${ROLY[duoUsed[i]].n}“ + 1× rola „${ROLY[duoUsed[j]].n}“`,
+        l: spolLim(clenovia(duoUsed[i]).concat(clenovia(duoUsed[j])))
+      });
     }
+
+  // prah: platby nad prah musia podpísať dvaja
+  if (prah !== null && rolesUsed.some(k => ROLY[k].k === 1 && ROLY[k].platby)) {
+    const payRoles = rolesUsed.filter(k => ROLY[k].platby);
+    const combos = [];
+    payRoles.forEach(k => { if (clenovia(k).length >= 2) combos.push(`2× rola „${ROLY[k].n}“`); });
+    for (let i = 0; i < payRoles.length; i++)
+      for (let j = i + 1; j < payRoles.length; j++)
+        combos.push(`1× rola „${ROLY[payRoles[i]].n}“ + 1× rola „${ROLY[payRoles[j]].n}“`);
+    if (combos.length)
+      rules.push({ n: `Platby nad ${fmtE(prah)} – dvaja spoločne`, o: 'Len platby', kto: combos.join('; alebo '), l: 'bez limitu (resp. podľa limitov podpisujúcich)' });
   }
 
   // --- render ---
@@ -647,9 +724,9 @@ function generate() {
 
   out.innerHTML =
     `<h4><span class="stepnum">1</span>Profily práv — priraďte každému používateľovi</h4>` +
-    tbl(['Používateľ', 'Profil práv (predpripravený bankou)'], t1rows.map(r => r.map(esc))) +
+    tbl(['Používateľ', 'Profil práv'], t1rows) +
     `<h4><span class="stepnum">2</span>Podpisové roly — vytvorte a zaraďte členov</h4>` +
-    (t2rows.length ? tbl(['Podpisová rola', 'Členovia'], t2rows.map(r => r.map(esc)))
+    (t2rows.length ? tbl(['Podpisová rola', 'Členovia'], t2rows)
       : '<div class="empty">Nikto nepodpisuje — podpisové roly netreba.</div>') +
     `<h4><span class="stepnum">3</span>Podpisové pravidlá — nastavte operácie, podpisy a limity</h4>` +
     (rules.length ? tbl(['Názov pravidla', 'Operácie', 'Kto podpisuje', 'Limit'],
@@ -657,18 +734,18 @@ function generate() {
       : '<div class="empty">Bez podpisujúcich nie sú potrebné žiadne pravidlá.</div>') +
     `<h4><span class="stepnum">4</span>Postup zadania do systému</h4>
      <ol class="steps">
-       <li>V administrácii Business Bankingu<sup>TB</sup> priraďte používateľom profily práv podľa tabuľky 1 (predpripravené profily banky).</li>
+       <li>V administrácii Business Bankingu<sup>TB</sup> priraďte používateľom profily práv podľa tabuľky 1. Položky označené <span class="cell indiv">individuálne</span> nie sú medzi predpripravenými — dohodnite si ich s bankou.</li>
        <li>Vytvorte podpisové roly podľa tabuľky 2 a zaraďte do nich uvedených členov.</li>
        <li>Vytvorte podpisové pravidlá podľa tabuľky 3 — pri každom nastavte operácie, počet podpisov a limit.</li>
-       ${warns.length ? '<li><strong>Najprv však vyriešte upozornenia vyššie.</strong></li>' : ''}
+       ${warns.some(w => w.e) ? '<li><strong>Najprv však vyriešte chyby označené ⛔ vyššie — bez nich konfigurácia nebude fungovať.</strong></li>' : ''}
      </ol>`;
 
   // --- textový export ---
   const pad = (s, n) => (s + ' '.repeat(n)).slice(0, Math.max(n, s.length));
   let txt = 'NÁVRH KONFIGURÁCIE OPRÁVNENÍ — Business Banking\n' + '='.repeat(60) + '\n\n1) PROFILY PRÁV\n';
-  t1rows.forEach(r => txt += `   ${pad(r[0], 24)} → ${r[1]}\n`);
+  t1plain.forEach(r => txt += `   ${pad(r[0], 24)} → ${r[1]}\n`);
   txt += '\n2) PODPISOVÉ ROLY\n';
-  t2rows.length ? t2rows.forEach(r => txt += `   ${pad(r[0], 28)} členovia: ${r[1]}\n`) : txt += '   (žiadne)\n';
+  t2plain.length ? t2plain.forEach(r => txt += `   ${pad(r[0], 28)} členovia: ${r[1]}\n`) : txt += '   (žiadne)\n';
   txt += '\n3) PODPISOVÉ PRAVIDLÁ\n';
   rules.length ? rules.forEach(r => txt += `   • ${r.n}\n     operácie: ${r.o}\n     podpisuje: ${r.kto}\n     limit: ${r.l}\n`) : txt += '   (žiadne)\n';
   if (warns.length) { txt += '\nUPOZORNENIA\n'; warns.forEach(w => txt += `   ${w.e ? '[!]' : '[i]'} ${w.t}\n`); }
